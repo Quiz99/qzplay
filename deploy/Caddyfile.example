@@ -1,0 +1,12 @@
+# Reverse proxy HTTPS (Caddy tự lấy chứng chỉ Let's Encrypt). Thay YOUR_DOMAIN, YOUR_MQTT_DOMAIN.
+# Cần: DNS A/AAAA trỏ về máy chủ, mở cổng 80 và 443 ra Internet (hoặc dùng Cloudflare Tunnel).
+
+YOUR_DOMAIN {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:8102
+}
+
+# MQTT qua WebSocket cho R1 Link từ xa (loa kết nối wss://YOUR_MQTT_DOMAIN/)
+YOUR_MQTT_DOMAIN {
+    reverse_proxy 127.0.0.1:9002
+}

@@ -1,0 +1,11 @@
+# Đổi tên thành "acl" (hoặc sao chép) rồi sửa tên người dùng cho đúng.
+# Hub: đọc/ghi mọi topic r1/...
+user r1hub
+topic readwrite r1/#
+
+# Home Assistant (tài khoản tạo trong HA hoặc trong passwd)
+user YOUR_HA_USER
+topic readwrite r1/#
+
+# Loa: tài khoản = id loa (r1_<12 hex>), chỉ được đụng topic của chính nó
+pattern readwrite r1/%u/#

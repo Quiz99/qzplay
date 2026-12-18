@@ -1,0 +1,24 @@
+hoi_ai_thong_minh:
+  alias: Hỏi AI thông minh
+  description: >-
+    Ask a much smarter AI and read its answer to the user. Use it for any question that needs knowledge, reasoning,
+    explanation, advice, maths, health, law, history, science, cooking, children's homework or a story, and whenever
+    you are not sure. Do not use it to control devices or play music. Hỏi AI giỏi hơn cho câu hỏi kiến thức, giải
+    thích, tư vấn, tính toán, bài tập, kể chuyện; đọc nguyên câu trả lời cho người dùng.
+  mode: parallel
+  max: 4
+  icon: mdi:creation
+  fields:
+    cau_hoi:
+      name: Câu hỏi
+      description: The user's full question in Vietnamese, with any context needed to understand it.
+      required: true
+      selector:
+        text:
+  sequence:
+  - action: pyscript.hoi_ai
+    data:
+      cau_hoi: '{{ cau_hoi }}'
+    response_variable: kq
+  - stop: Xong
+    response_variable: kq

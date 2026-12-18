@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="robots" content="noindex">
+<title>Cài loa Phicomm R1</title>
+<style>
+body { margin:0; background:#0f0f0f; color:#eee; font:16px/1.5 -apple-system, Roboto, Arial, sans-serif; -webkit-text-size-adjust:100%; }
+main { max-width:440px; margin:auto; padding:28px 20px calc(28px + env(safe-area-inset-bottom)); }
+h1 { font-size:23px; font-weight:600; margin:0 0 4px; }
+p { margin:6px 0 14px; color:#aaa; }
+input, button { display:block; width:100%; box-sizing:border-box; font:inherit; margin:10px 0; min-height:50px; }
+input { padding:0 16px; border-radius:12px; border:1px solid #444; background:#1f1f1f; color:#eee; font-size:18px; }
+button { border:0; border-radius:999px; background:#2a2a2a; color:#fff; font-weight:500; }
+button.go { background:#cc0000; }
+button:disabled { opacity:.45; }
+button.spk { border-radius:12px; text-align:left; padding:8px 16px; }
+button.spk small { display:block; color:#aaa; font-weight:400; }
+button.spk[aria-pressed=true] { outline:2px solid #cc0000; }
+.row { display:flex; gap:8px; } .row button { width:auto; flex:none; padding:0 20px; }
+#note { min-height:24px; margin:14px 0; color:#ddd; white-space:pre-wrap; overflow-wrap:anywhere; }
+#note.err { color:#ff8a80; }
+progress { width:100%; height:6px; accent-color:#cc0000; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+<h1>Cài loa Phicomm R1</h1>
+<p>Dùng cho loa đã có AI BOX. Máy này và loa phải cùng Wi-Fi.</p>
+<div id="pick">
+  <button class="go" id="scan">Tìm loa</button>
+  <div class="row"><input id="ip" type="text" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Hoặc nhập IP loa"><button id="useIp">Chọn</button></div>
+  <div id="list"></div>
+</div>
+<div id="setup" hidden>
+  <input id="key" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="Mã cài (8 số)">
+  <button class="go" id="go">Cài</button>
+</div>
+<button class="go" id="add" hidden>Thêm loa này vào máy</button>
+<progress id="bar" max="100" value="0" hidden></progress>
+<div id="note" role="status"></div>
+</main>
+<script>
+(() => {
+  // Trang này phải mở bằng http: trình duyệt không cho trang https nối thẳng vào loa trong Wi-Fi.
+  const HUB = "https://YOUR_DOMAIN";
+  if (location.protocol === "https:") { location.replace("http://" + location.hostname + ":8080/cai/" + location.hash); return; }
+  const $ = (id) => document.getElementById(id);
+  const BB = "/system/bin/busybox", DIR = "/sdcard/r1setup", CHUNK = 12000;
+  const IPV4 = /^(10|172|192)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/;
+  const note = (text, bad) => { $("note").textContent = text; $("note").classList.toggle("err", Boolean(bad)); };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  let picked = null, busy = false;
+
+  // ---- shell của AI BOX (ws://loa:8080): mỗi lần một lệnh
+  const connect = (ip, ms) => new Promise((ok, no) => {
+    let ws;
+    try { ws = new WebSocket(`ws://${ip}:8080/`); } catch (e) { no(new Error("Trình duyệt chặn nối vào loa.")); return; }
+    const t = setTimeout(() => { ws.onopen = ws.onerror = null; try { ws.close(); } catch (e) { /* đang nối */ } no(new Error("Loa không trả lời.")); }, ms);
+    ws.onerror = () => { clearTimeout(t); no(new Error("Không nối được loa.")); };
+    ws.onopen = () => {
+      clearTimeout(t);
+      let n = 0;
+      const jobs = new Map();
+      ws.onmessage = (e) => {
+        let d;
+        try { d = JSON.parse(e.data); } catch (x) { return; }
+        const job = jobs.get(d.type_id) || (d.type === "shell" && !d.type_id && [...jobs.values()][0]);
+        if (!job) return;
+        // mỗi bản AI BOX trả lời một kiểu (có bản chia nhiều gói): gom lại tới khi thấy dấu kết thúc R1RC_<mã lỗi>
+        const data = d.data === undefined || d.data === null ? "" : typeof d.data === "string" ? d.data : JSON.stringify(d.data);
+        job.text += data;
+        job.raw = `${d.code || ""} ${d.msg || ""} ${job.text}`.trim();
+        const end = /R1RC_(\d+)/.exec(job.text);
+        const finish = (code, out) => {
+          jobs.delete(job.id); clearTimeout(job.t); clearTimeout(job.more);
+          if (code === "0") job.ok(out); else job.no(new Error(`Loa báo lỗi ${code}${out ? ": " + out.slice(-160) : ""}`));
+        };
+        if (!end) {
+          clearTimeout(job.more);
+          job.more = setTimeout(() => finish("lạ", job.raw || "(trống)"), job.limit > 60000 ? 60000 : 4000);
+          return;
+        }
+        let out = job.text.slice(0, end.index);
+        const head = /,exitCode: -?\d+\s*/.exec(out);
+        if (head) out = out.slice(head.index + head[0].length); else if (out.startsWith(job.cmd)) out = out.slice(job.cmd.length).replace(/^[;\s]*echo R1RC_\$\?\s*/, "");
+        out = out.trim();
+        finish(end[1], end[1] === "0" ? out : (out + " " + job.text.slice(end.index + end[0].length)).trim());
+      };
+      ws.onerror = null;
+      ws.onclose = () => { for (const j of jobs.values()) { clearTimeout(j.t); clearTimeout(j.more); j.no(new Error("Mất kết nối với loa.")); } jobs.clear(); };
+      ok({
+        run: (cmd, limit) => new Promise((ok2, no2) => {
+          if (ws.readyState !== 1) { no2(new Error("Mất kết nối với loa.")); return; }
+          const id = "web" + (++n);
+          jobs.set(id, { id, cmd, limit, text: "", raw: "", ok: ok2, no: no2, t: setTimeout(() => { const g = jobs.get(id); jobs.delete(id); no2(new Error("Loa không trả lời." + (g && g.raw ? " " + g.raw.slice(0, 160) : ""))); }, limit) });
+          ws.send(JSON.stringify({ type: "shell", type_id: id, shell: `${cmd}; echo R1RC_$?` }));
+        }),
+        close: () => { ws.onclose = null; ws.close(); },
+      });
+    };
+  });
+
+  const look = async (ip, ms) => {
+    const sh = await connect(ip, ms);
+    try {
+      const r = await sh.run("pm path info.dourok.voicebot; cat /sys/class/net/wlan0/address; pm path com.example.qizo.r1link; true", 8000);
+      const mac = /([0-9a-f]{2}:){5}[0-9a-f]{2}/i.exec(r);
+      if (!mac) throw new Error("Không đọc được địa chỉ MAC của loa: " + r.slice(0, 120));
+      if (!r.includes("voicebot")) throw new Error("Loa này chưa thấy AI BOX: " + r.slice(0, 120));
+      return { ip, mac: mac[0].toLowerCase(), installed: r.includes("r1link") };
+    } finally { sh.close(); }
+  };
+
+  const choose = (s, b) => {
+    picked = s;
+    for (const o of $("list").children) o.setAttribute("aria-pressed", String(o === b));
+    $("setup").hidden = s.installed;
+    $("add").hidden = !s.installed;
+    note(s.installed ? "Loa này đã cài xong, chỉ cần thêm vào máy." : "Nhập mã cài rồi bấm Cài.");
+  };
+  const show = (s) => {
+    if ([...$("list").children].some((o) => o.dataset.mac === s.mac)) return;
+    const b = document.createElement("button");
+    b.className = "spk";
+    b.dataset.mac = s.mac;
+    b.textContent = "Phicomm R1 " + s.mac.replace(/:/g, "").slice(-4).toUpperCase();
+    const small = document.createElement("small");
+    small.textContent = `Mã loa ${s.mac.replace(/:/g, "").slice(-6).toUpperCase()} · ${s.ip}` + (s.installed ? " · đã cài" : " · chưa cài");
+    b.append(small);
+    b.onclick = () => { if (!busy) choose(s, b); };
+    $("list").append(b);
+    return b;
+  };
+  const lock = (on) => { busy = on; for (const b of document.querySelectorAll("button, input")) b.disabled = on; };
+
+  // bàn phím nào cũng gõ được: phẩy, cách, gạch đều thành dấu chấm
+  $("ip").oninput = () => { const v = $("ip").value.replace(/^\s*https?:\/\//i, "").replace(/[:/].*$/, "").replace(/[,;\s_]+/g, "."); if (v !== $("ip").value) $("ip").value = v; };
+  $("useIp").onclick = async () => {
+    $("ip").oninput(); const ip = $("ip").value.replace(/\.+$/, "");
+    if (!IPV4.test(ip) && !/^[a-z0-9-]+\.local$/i.test(ip)) { note("IP chưa đúng, ví dụ YOUR_SPEAKER_IP", true); return; }
+    lock(true); note("Đang nối loa…");
+    try { const s = await look(ip, 6000); $("list").replaceChildren(); lock(false); choose(s, show(s)); }
+    catch (e) { lock(false); note(/^Loa báo|^Không đọc|^Loa này/.test(e.message) ? `${e.message}\nChụp màn hình này gửi người cài giúp.` : `${e.message} Kiểm tra IP và Wi-Fi.`, true); }
+  };
+  $("ip").onkeydown = (e) => { if (e.key === "Enter") $("useIp").click(); };
+
+  // Safari nối WebSocket lần lượt, một IP trống làm nghẽn cả hàng: dò bằng fetch trước.
+  // "ok": có trang trả lời; "up": có máy nhưng từ chối cổng đó (báo lỗi nhanh); "": không có máy (hết giờ)
+  const knock = async (url, ms) => {
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), ms);
+    try { await fetch(url, { mode: "no-cors", cache: "no-store", signal: stop.signal }); return "ok"; }
+    catch (e) { return stop.signal.aborted ? "" : "up"; } finally { clearTimeout(t); }
+  };
+  const pool = (items, size, work) => { let done = 0; const left = [...items]; return Promise.all(Array.from({ length: size }, async () => {
+    while (left.length) { await work(left.shift()); $("bar").value = (++done * 100) / items.length; }
+  })); };
+
+  // Trình duyệt không cho biết máy đang ở mạng nào: gõ cửa modem (x.x.x.1) của mọi dải hay dùng để tìm ra mạng thật
+  const findNets = async () => {
+    const typed = /^(\d+\.\d+\.\d+)\./.exec($("ip").value), own = /^(\d+\.\d+\.\d+)\.\d+$/.exec(location.hostname);
+    const first = [typed && typed[1], own && own[1]].filter(Boolean);
+    if (first.length) return first;
+    note("Đang nhận ra mạng Wi-Fi…");
+    const usual = [0, 1].map((n) => `192.168.${n}`);
+    const rest = Array.from({ length: 256 }, (_, n) => `192.168.${n}`).filter((n) => !usual.includes(n));
+    const other = ["10.0.0", "10.0.1", "10.1.1", "10.10.10", "10.10.0", "172.16.0", "172.16.1", "172.20.10"];
+    const ok = [], up = [];
+    for (const group of [[...usual, ...other], rest]) {
+      await pool(group, 28, async (net) => { const r = await knock(`http://${net}.1/`, 3000); if (r === "ok") ok.push(net); else if (r) up.push(net); });
+      if (ok.length) break;
+    }
+    // báo lỗi nhanh hàng loạt là do đường mạng, không phải modem
+    return [...new Set([...ok, ...(up.length <= 6 ? up : []), "192.168.1", "192.168.0"])].slice(0, 6);
+  };
+
+  $("scan").onclick = async () => {
+    lock(true);
+    $("list").replaceChildren(); $("setup").hidden = $("add").hidden = true;
+    $("bar").hidden = false;
+    let found = 0;
+    const seen = [];
+    // tên mặc định AI BOX đặt cho loa trong Wi-Fi: iPhone tra được ngay
+    if (!$("ip").value) {
+      note("Đang tìm loa…");
+      try { if (show(await look("r1.local", 5000))) found++; } catch (e) { /* loa đặt tên khác hoặc máy không tra được */ }
+    }
+    for (const net of found ? [] : await findNets()) {
+      note(`Đang tìm trong mạng ${net}.x…`);
+      const sure = [], maybe = [];
+      let devices = 0;
+      await pool(Array.from({ length: 254 }, (_, i) => `${net}.${i + 1}`), 24, async (ip) => {
+        const a = await knock(`http://${ip}:8081/`, 3000);
+        if (a) devices++;
+        if (a === "ok") sure.push(ip); else if (a) maybe.push(ip);
+      });
+      seen.push(`${net}.x: ${devices} thiết bị`);
+      for (const ip of [...sure, ...(maybe.length <= 60 ? maybe : [])]) try { if (show(await look(ip, sure.includes(ip) ? 6000 : 1500))) found++; } catch (e) { /* không phải loa */ }
+      if (found) break;
+    }
+    $("bar").hidden = true;
+    lock(false);
+    if (found === 1) $("list").firstChild.click();
+    else note(found ? "Chọn loa cần cài." : `Không thấy loa (${seen.join(", ")}).\nMở trang AI BOX, xem IP trên thanh địa chỉ rồi nhập vào ô trên. Tắt VPN nếu đang bật.`, !found);
+  };
+
+  const getBytes = async (name) => {
+    const r = await fetch(`${HUB}/setup/${name}`, { cache: "no-store" });
+    if (!r.ok) throw new Error(`Không tải được gói cài (${r.status}).`);
+    return new Uint8Array(await r.arrayBuffer());
+  };
+  const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s); };
+  const api = async (path, data) => {
+    let r;
+    try { r = await fetch(HUB + path, { method: "POST", body: JSON.stringify(data) }); } catch (e) { throw new Error("Không nối được máy chủ, kiểm tra Internet."); }
+    const text = await r.text();
+    if (!r.ok) throw new Error(text.length < 200 && text ? text : `Máy chủ báo lỗi ${r.status}.`);
+    return JSON.parse(text);
+  };
+
+  // đọc mã ghép ngay trên loa rồi chuyển sang trang điều khiển (https) để thêm loa vào máy này
+  const addHere = async () => {
+    const sh = await connect(picked.ip, 6000);
+    let code;
+    try { code = JSON.parse(await sh.run(`${BB} wget -T 8 -q -O - http://127.0.0.1:8095/pair`, 15000)); } finally { sh.close(); }
+    location.href = `${HUB}/app/?them=1#${encodeURIComponent(code.id)}.${encodeURIComponent(code.code)}`;
+  };
+  $("add").onclick = async () => {
+    lock(true); note("Đang lấy mã ghép…");
+    try { await addHere(); } catch (e) { note(e.message, true); }
+    lock(false);
+  };
+
+  $("go").onclick = async () => {
+    const key = $("key").value.replace(/\D/g, "");
+    if (key.length !== 8) { note("Mã cài gồm 8 số.", true); return; }
+    lock(true);
+    $("bar").hidden = false; $("bar").value = 0;
+    let sh;
+    try {
+      note("Đang tải gói cài…");
+      const list = JSON.parse(new TextDecoder().decode(await getBytes("manifest.json"))).files;
+      const files = [];
+      for (const f of list) {
+        if (!/^[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}$/.test(f.name) || !/^[0-9a-f]{64}$/.test(f.sha256)) throw new Error("Gói cài không hợp lệ.");
+        files.push({ ...f, text: b64(await getBytes(f.name)) });
+      }
+      const total = files.reduce((n, f) => n + f.text.length, 0);
+      let sent = 0;
+      sh = await connect(picked.ip, 6000);
+      await sh.run(`${BB} mkdir -p ${DIR} && ${BB} rm -f ${DIR}/*`, 10000);
+      for (const f of files) {
+        const path = `${DIR}/${f.name}`;
+        for (let i = 0; i < f.text.length; i += CHUNK) {
+          const part = f.text.slice(i, i + CHUNK);
+          await sh.run(`echo '${part}' >> ${path}.b64`, 20000);
+          sent += part.length;
+          const pc = Math.min(99, Math.floor((sent * 100) / total));
+          $("bar").value = pc;
+          note(`Đang chép sang loa… ${pc}%\nGiữ màn hình sáng, đừng rời trang này.`);
+        }
+        await sh.run(`${BB} base64 -d ${path}.b64 > ${path} && ${BB} rm ${path}.b64`, 20000);
+        if (!(await sh.run(`${BB} sha256sum ${path}`, 20000)).startsWith(f.sha256)) throw new Error("Chép sang loa bị lỗi, bấm Cài lại.");
+      }
+      note("Đang cấp tài khoản cho loa…");
+      const acc = await api("/api/provision-remote", { mac: picked.mac, key });
+      if (!/^[A-Za-z0-9_]*$/.test(acc.pass || "")) throw new Error("Tài khoản không hợp lệ.");
+      note("Đang cài lên loa…");
+      // shell AI BOX vỡ khi có dấu nháy sau "=": mật khẩu chỉ gồm chữ, số, _
+      const log = await sh.run(`R1REMOTE=1 R1PASS=${acc.pass || ""} sh ${DIR}/install.sh ${DIR} 2>&1`, 180000);
+      if (!log.includes("r1setup: xong")) throw new Error("Cài chưa xong: " + log.slice(-160));
+      sh.close(); sh = null;
+      note("Đang chờ loa nối máy chủ…");
+      let ready = false;
+      for (let i = 0; i < 14 && !ready; i++) {
+        await wait(i ? 5000 : 7000);
+        ready = (await api("/api/ready", { id: acc.id }).catch(() => ({}))).ready;
+      }
+      picked.installed = true;
+      $("setup").hidden = true; $("add").hidden = false; $("bar").value = 100;
+      note(ready ? "Cài xong. Bấm “Thêm loa này vào máy”." : "Đã cài nhưng loa chưa nối được máy chủ. Chờ một phút rồi bấm “Thêm loa này vào máy”.", !ready);
+      for (const o of $("list").children) if (o.dataset.mac === picked.mac) { const m = o.querySelector("small"); m.textContent = m.textContent.replace("chưa cài", "đã cài"); }
+    } catch (e) { note(e.message, true); }
+    if (sh) sh.close();
+    $("bar").hidden = true;
+    lock(false);
+  };
+
+  const k = location.hash.replace(/\D/g, "");
+  if (k.length === 8) { $("key").value = k; history.replaceState(null, "", location.pathname); }
+})();
+</script>
+</body>
+</html>

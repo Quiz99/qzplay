@@ -1,0 +1,44 @@
+# QiZo hub: Mosquitto (MQTT) + hub (aiohttp) + nginx (danh bạ loa cho app trong nhà).
+# Chạy:  cp .env.example .env && sửa .env && docker compose up -d --build
+# Yêu cầu: Docker Engine + Compose v2. Xem docs/03-cai-hub-docker.md
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - "1883:1883"        # MQTT trong nhà (loa, Home Assistant, hub). KHÔNG mở ra Internet.
+      - "127.0.0.1:9002:9002"  # WebSocket MQTT cho R1 Link từ xa: chỉ localhost, đi qua reverse proxy (deploy/Caddyfile.example)
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+
+  hub:
+    build: ./hub
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      BIND: "0.0.0.0"      # trong container; cổng ra ngoài giới hạn ở "ports" bên dưới
+      PORT: "8102"
+      DATA: /data/hub.json
+      OUT: /out/speakers.json
+      WWW: /www
+      SETUP: /setup
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "${HUB_PORT:-8102}:8102"
+    depends_on:
+      - mosquitto
+    volumes:
+      - ./hub/data:/data          # trạng thái hub, thư mục provision, gói setup (/setup)
+      - ./hub/out:/out            # speakers.json để nginx phục vụ
+      - ./hub/www:/www:ro         # trang web điều khiển (app, admin, cài loa)
+      - ./hub/data/setup:/setup:ro
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "${NGINX_LAN_PORT:-8100}:80"
+    volumes:
+      - ./hub/out:/usr/share/nginx/html/r1:ro   # -> http://<máy chủ>:8100/r1/speakers.json

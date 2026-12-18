@@ -1,0 +1,36 @@
+# Bí mật & khoá ký — KHÔNG commit
+.env
+*.env.local
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+pass.txt
+android/keystore/
+mosquitto/config/passwd
+mosquitto/config/acl
+hub/data/
+hub/out/
+mosquitto/data/
+mosquitto/log/
+
+# Sản phẩm build
+build/
+build-user/
+bin/
+obj/
+dist/
+*.apk
+*.aab
+*.idsig
+*.exe
+*.so
+*.wav
+__pycache__/
+*.pyc
+.vs/
+.idea/
+
+# Mẫu riêng của chủ dự án (không commit)
+.secret-patterns
