@@ -24,7 +24,10 @@ const R1_OPEN_MS = 25000; // how long the speaker may take to start a chosen son
 // One wave per sound mode of the speaker. The first rule that matches the equalizer preset (id or name) wins.
 // speed: tempo, kick / snare: how hard the beat hits, up / down: how fast a level rises and falls.
 const R1_AGENT_KEY = "r1-youtube-agent";
-const R1_HUB = "https://YOUR_DOMAIN"; // R1 Hub: device list, "Hỏi AI"
+const R1_HUB = "https://YOUR_DOMAIN"; // R1 Hub: device list, "Hỏi AI" (thẻ cài qua HACS: đặt "hub:" trong cấu hình thẻ)
+const R1_HUB_LAN = "http://YOUR_SERVER_IP:8102"; // hub trong mạng nhà (thẻ: "hub_lan:"), loa tải gói cập nhật từ đây
+const r1Set = (v) => Boolean(v) && !/YOUR_/.test(v);
+const r1Trim = (v) => String(v || "").replace(/\/+$/, "");
 const R1_REPEAT = "phat_lap_lai_danh_sach_nhac";
 const R1_AVATARS = ["#1e88e5", "#c2410c", "#2e7d32", "#7b1fa2", "#00838f", "#ad1457"];
 
@@ -1498,9 +1501,14 @@ class R1YoutubeCard extends HTMLElement {
   }
 
   // text/plain on purpose: no CORS preflight
+  // hub address: card option "hub" (HACS install), else the constant above
+  _hubUrl() { const c = this._config || {}; return r1Trim(c.hub || R1_HUB); }
+  _hubLan() { const c = this._config || {}; return r1Trim(c.hub_lan || R1_HUB_LAN); }
+
   async _hub(path, data) {
     let reply;
-    try { reply = await fetch(`${R1_HUB}${path}`, { method: "POST", body: JSON.stringify({ d: this._device(), ...data }), cache: "no-store" }); }
+    if (!r1Set(this._hubUrl())) throw new Error("Chưa khai báo hub: thêm \"hub: https://...\" vào cấu hình thẻ.");
+    try { reply = await fetch(`${this._hubUrl()}${path}`, { method: "POST", body: JSON.stringify({ d: this._device(), ...data }), cache: "no-store" }); }
     catch (e) { throw new Error("Không nối được máy chủ, kiểm tra mạng."); }
     const out = await reply.json().catch(() => ({}));
     if (!reply.ok) throw Object.assign(new Error(out.error || `Máy chủ đang bận (${reply.status}).`), { status: reply.status });
@@ -2308,10 +2316,11 @@ class R1YoutubeCard extends HTMLElement {
     const c = this._config || {};
     const a = this._aibox;
     if (c.relay || c.guest || c.user_only || !a || !a.speaker || !a.speaker.open || this._updating) return;
+    if (!r1Set(this._hubUrl()) || !r1Set(this._hubLan())) return; // chưa khai báo hub: không có gói cập nhật để so
     try {
       const [have, want] = await Promise.all([
         a.shell("cat /sdcard/playmusic/data/bundle 2>/dev/null || echo 0", 8000),
-        fetch("https://YOUR_DOMAIN/setup/VERSION", { cache: "no-store" }).then((r) => r.text()),
+        fetch(`${this._hubUrl()}/setup/VERSION`, { cache: "no-store" }).then((r) => r.text()),
       ]);
       const mine = parseInt(have, 10) || 0, latest = parseInt(want, 10) || 0;
       const old = this.shadowRoot && this.shadowRoot.querySelector('.pmenu [data-upd]');
@@ -2325,7 +2334,7 @@ class R1YoutubeCard extends HTMLElement {
 
   async _runUpdate() {
     if (!window.confirm("Cập nhật loa? Vòng đèn sẽ chạy trong lúc cập nhật, nháy xanh lá khi xong, rồi loa tự khởi động lại (khoảng 1–2 phút).")) return;
-    const cmd = "( B=/system/bin/busybox; $B wget -q -T 20 -O /sdcard/r1-install.sh http://YOUR_SERVER_IP:8102/setup/install.sh"
+    const cmd = `( B=/system/bin/busybox; $B wget -q -T 20 -O /sdcard/r1-install.sh ${this._hubLan()}/setup/install.sh`
       + " && R1REBOOT=1 sh /sdcard/r1-install.sh > /sdcard/r1-update.log 2>&1 ) </dev/null >/dev/null 2>&1 & echo started";
     try {
       const out = await this._aibox.shell(cmd, 15000);
@@ -3096,6 +3105,10 @@ class R1YoutubeCard extends HTMLElement {
   }
 }
 
-customElements.define("r1-youtube-card", R1YoutubeCard);
+// "custom:qzplay-card" (tên mới) và "custom:r1-youtube-card" (tên cũ) là cùng một thẻ; file có thể được nạp hai lần
+// (HACS + /local), nên chỉ đăng ký khi chưa có
+if (!customElements.get("r1-youtube-card")) customElements.define("r1-youtube-card", R1YoutubeCard);
+if (!customElements.get("qzplay-card")) customElements.define("qzplay-card", class extends R1YoutubeCard {});
 window.customCards = window.customCards || [];
-window.customCards.push({ type: "r1-youtube-card", name: "R1 Media", description: "Điều khiển nhạc loa Phicomm R1" });
+if (!window.customCards.some((c) => c.type === "qzplay-card"))
+  window.customCards.push({ type: "qzplay-card", name: "QZPLAY", description: "YouTube & nhạc cho loa Phicomm R1 (AI BOX)", documentationURL: "https://github.com/Quiz99/qzplay-card" });

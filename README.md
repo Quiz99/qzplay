@@ -62,7 +62,7 @@ Không in mật khẩu, khoá API ra màn hình; ghi chúng vào file .env.
 | 2 | Chạy hub + MQTT bằng Docker | [docs/03](docs/03-cai-hub-docker.md) |
 | 3 | Cài lên loa (trang 8090, R1 Link, OTA) | [docs/04](docs/04-cai-loa.md) |
 | 4 | App Android / Windows | [docs/05](docs/05-app-android.md) · [docs/06](docs/06-app-windows.md) |
-| 5 | *(tuỳ chọn)* Home Assistant · Karaoke | [docs/07](docs/07-home-assistant.md) · [docs/08](docs/08-karaoke.md) |
+| 5 | *(tuỳ chọn)* Home Assistant (thẻ cài qua **HACS**: [qzplay-card](https://github.com/Quiz99/qzplay-card)) · Karaoke | [docs/07](docs/07-home-assistant.md) · [docs/08](docs/08-karaoke.md) |
 | 6 | *(tuỳ chọn)* Dùng từ ngoài nhà: Cloudflare Tunnel, Tailscale | [docs/13](docs/13-truy-cap-tu-xa.md) |
 | 7 | *(tuỳ chọn)* AI riêng, giọng nói, khoá API | [docs/14](docs/14-khoa-api.md) |
 

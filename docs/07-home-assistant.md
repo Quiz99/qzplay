@@ -7,13 +7,25 @@ Home Assistant (HA) là tuỳ chọn. Có ba phần: **thẻ giao diện** (card
 | Giá trị mẫu | Bạn thay bằng | Thay ở đâu | Lấy ở đâu |
 |---|---|---|---|
 | `192.168.1.50:8123` | địa chỉ HA của bạn | trình duyệt | HA đang chạy trên máy nào, cổng mặc định 8123 |
-| `r1.example.com` | tên miền hub | `card/r1-youtube-card.js` (`R1_HUB`, thay `YOUR_DOMAIN`) | [docs/13](13-truy-cap-tu-xa.md) |
+| `r1.example.com` | tên miền hub | cấu hình thẻ: `hub: https://r1.example.com` (và `hub_lan: http://192.168.1.50:8102`) | [docs/13](13-truy-cap-tu-xa.md) |
 | `/local/r1-youtube-card.js?v=1` | đường dẫn tài nguyên trong HA | Cài đặt → Bảng điều khiển → Tài nguyên | bạn tự đặt |
 | `r1-playmusic-0123456789abcdef` | id webhook bạn tự đặt | automation trong HA và `.env` (`HA_WEBHOOK`) | tự đặt, 16 ký tự hex |
 | `media_player.loa_r1_vi_du` | thực thể media_player DLNA của loa | automation (thay `YOUR_DLNA_SPEAKER`) | HA → Cài đặt → Thiết bị & dịch vụ → Thực thể |
 | `r1_xxxxxxxxxxxx` | id loa | `.env` (`HA_WEBHOOK_SPEAKER`) | [docs/04](04-cai-loa.md) |
 
 ## 7.1. Thẻ giao diện `r1-youtube-card`
+
+**Cách nhanh nhất: cài qua HACS.** HACS (từ HA 2026.11 là mục Marketplace) → ⋮ → Custom repositories → dán `https://github.com/Quiz99/qzplay-card`, loại **Dashboard** → Download. Rồi thêm thẻ:
+
+```yaml
+type: custom:qzplay-card
+aibox: 192.168.1.60
+hub: https://r1.example.com
+hub_lan: http://192.168.1.50:8102
+```
+
+Chi tiết tuỳ chọn: README của [qzplay-card](https://github.com/Quiz99/qzplay-card). Cài qua HACS thì **không sửa file thẻ**; địa chỉ hub khai báo trong cấu hình thẻ như trên. Cách cài tay bên dưới vẫn dùng được (tên thẻ cũ `custom:r1-youtube-card` vẫn chạy).
+
 
 File: `card/r1-youtube-card.js` (cùng nội dung với `hub/www/card.js`; đồng bộ bằng `sh scripts/dong-bo-card.sh`).
 
