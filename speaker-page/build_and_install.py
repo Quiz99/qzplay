@@ -102,7 +102,7 @@ async def start(shell):
     await asyncio.sleep(1)
     try:
         with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f"http://{SPEAKER_IP}:{PORT}/", timeout=15) as r:
-            ok = b"QiZo" in r.read()
+            ok = b"QZPLAY" in r.read()
     except OSError:
         ok = False
     print(f"web server started: http://{SPEAKER_IP}:{PORT}/" if ok else
@@ -111,12 +111,12 @@ async def start(shell):
 
 def ha_webhook():
     """Id of the Home Assistant webhook that plays YouTube through the TriTue player (never printed).
-    Order: HA_WEBHOOK env (full value), else read a file on the server over SSH when QIZO_SSH_HOST and
-    QIZO_WEBHOOK_FILE are set. Empty when neither is available."""
+    Order: HA_WEBHOOK env (full value), else read a file on the server over SSH when QZPLAY_SSH_HOST and
+    QZPLAY_WEBHOOK_FILE are set. Empty when neither is available."""
     direct = os.environ.get("HA_WEBHOOK", "").strip()
     if direct:
         return direct
-    host, path = os.environ.get("QIZO_SSH_HOST", ""), os.environ.get("QIZO_WEBHOOK_FILE", "")
+    host, path = os.environ.get("QZPLAY_SSH_HOST", ""), os.environ.get("QZPLAY_WEBHOOK_FILE", "")
     if not host or not path:
         return ""
     try:

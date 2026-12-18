@@ -76,7 +76,7 @@ static void shut(void) {
     queue = NULL;
 }
 
-JNIEXPORT jboolean JNICALL Java_com_example_qizo_r1karaoke_Fast_open(JNIEnv *e, jclass c, jint frames) {
+JNIEXPORT jboolean JNICALL Java_com_example_qzplay_r1karaoke_Fast_open(JNIEnv *e, jclass c, jint frames) {
     shut();
     block = frames < 64 ? 64 : frames > MAXB ? MAXB : frames;
     head = size = which = gaps = trimmed = calls = 0;
@@ -100,7 +100,7 @@ JNIEXPORT jboolean JNICALL Java_com_example_qizo_r1karaoke_Fast_open(JNIEnv *e, 
     return (*play)->SetPlayState(play, SL_PLAYSTATE_PLAYING) == SL_RESULT_SUCCESS;
 }
 
-JNIEXPORT void JNICALL Java_com_example_qizo_r1karaoke_Fast_push(JNIEnv *e, jclass c, jshortArray a, jint n) {
+JNIEXPORT void JNICALL Java_com_example_qzplay_r1karaoke_Fast_push(JNIEnv *e, jclass c, jshortArray a, jint n) {
     short tmp[MAXB];
     if (n > MAXB) n = MAXB;
     (*e)->GetShortArrayRegion(e, a, 0, n, tmp);
@@ -112,11 +112,11 @@ JNIEXPORT void JNICALL Java_com_example_qizo_r1karaoke_Fast_push(JNIEnv *e, jcla
     pthread_mutex_unlock(&lock);
 }
 
-JNIEXPORT void JNICALL Java_com_example_qizo_r1karaoke_Fast_reserve(JNIEnv *e, jclass c, jint frames) { target = frames; }
+JNIEXPORT void JNICALL Java_com_example_qzplay_r1karaoke_Fast_reserve(JNIEnv *e, jclass c, jint frames) { target = frames; }
 
-JNIEXPORT void JNICALL Java_com_example_qizo_r1karaoke_Fast_stats(JNIEnv *e, jclass c, jintArray a) {
+JNIEXPORT void JNICALL Java_com_example_qzplay_r1karaoke_Fast_stats(JNIEnv *e, jclass c, jintArray a) {
     jint v[4] = {level, gaps, trimmed, block};
     (*e)->SetIntArrayRegion(e, a, 0, 4, v);
 }
 
-JNIEXPORT void JNICALL Java_com_example_qizo_r1karaoke_Fast_close(JNIEnv *e, jclass c) { shut(); }
+JNIEXPORT void JNICALL Java_com_example_qzplay_r1karaoke_Fast_close(JNIEnv *e, jclass c) { shut(); }

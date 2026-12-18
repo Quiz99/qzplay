@@ -83,7 +83,7 @@ HOST=$(echo "$R" | $B sed -n 's/^host=//p')
 [ -n "$HOST" ] && [ -z "$HOOK" ] && $B rm -f $PM/data/ha.webhook
 
 # ---- 4. R1 Link: cài khi chưa có hoặc cũ hơn gói
-have=$(dumpsys package com.example.qizo.r1link 2>/dev/null | $B grep -m1 versionCode= | $B sed 's/.*versionCode=\([0-9]*\).*/\1/')
+have=$(dumpsys package com.example.qzplay.r1link 2>/dev/null | $B grep -m1 versionCode= | $B sed 's/.*versionCode=\([0-9]*\).*/\1/')
 want=$($B grep '^r1link=' VERSIONS | $B cut -d= -f2)
 if [ "${have:-0}" -lt "${want:-0}" ]; then
   log "R1 Link ${have:-chưa có} -> $want"
@@ -97,10 +97,10 @@ VER=$(cat VERSION 2>/dev/null)
 SETHOST="--es host ${HOST:-YOUR_SERVER_IP} --ei port 1883"
 [ -n "$R1REMOTE" ] && SETHOST=   # mạng khác: R1 Link tự nối qua Internet
 if [ -n "$PASS" ]; then
-  am startservice -n com.example.qizo.r1link/.LinkService $SETHOST --es pass "$PASS" --ei bundle "${VER:-0}" >/dev/null 2>&1
+  am startservice -n com.example.qzplay.r1link/.LinkService $SETHOST --es pass "$PASS" --ei bundle "${VER:-0}" >/dev/null 2>&1
   log "đã cấp tài khoản R1 Hub"
 else
-  am startservice -n com.example.qizo.r1link/.LinkService --ei bundle "${VER:-0}" >/dev/null 2>&1
+  am startservice -n com.example.qzplay.r1link/.LinkService --ei bundle "${VER:-0}" >/dev/null 2>&1
   log "giữ tài khoản R1 Hub đang có"
 fi
 

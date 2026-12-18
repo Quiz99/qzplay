@@ -18,7 +18,7 @@
 - Nếu dùng từ xa: một **tên miền** và tunnel ([docs/13](13-truy-cap-tu-xa.md)), hoặc Tailscale, hoặc reverse proxy có HTTPS.
 
 **Loa Phicomm R1:**
-- Đã cài AI BOX (firmware của nhà cung cấp). QiZo không cung cấp và không kèm file cài AI BOX.
+- Đã cài AI BOX (firmware của nhà cung cấp). QZPLAY không cung cấp và không kèm file cài AI BOX.
 - Cùng mạng LAN với máy chủ và điện thoại. Nên dùng **Wi-Fi 5 GHz** (đặc biệt cho karaoke: độ trễ và mất gói tốt hơn).
 - Máy tính để cài qua ADB (Windows, Linux hoặc macOS) nếu cài lần đầu.
 

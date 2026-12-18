@@ -1,4 +1,4 @@
-# 4. Cài QiZo lên loa Phicomm R1
+# 4. Cài QZPLAY lên loa Phicomm R1
 
 Loa cần có **AI BOX** (firmware của nhà cung cấp). Các bước dưới đây thêm: **R1 Link** (dịch vụ nền), **trang Play Media** (cổng 8090) và **tài khoản R1 Hub** cho loa.
 
@@ -12,7 +12,7 @@ Trước khi làm: hub đã chạy ([docs/03](03-cai-hub-docker.md)), loa và m�
 | `192.168.1.60` | IP LAN của loa | trang router, hoặc `adb shell ip addr show wlan0` khi đã kết nối |
 | `myuser` | tài khoản SSH tới máy chủ hub (dùng khoá SSH) | `whoami` trên máy chủ |
 | `r1_xxxxxxxxxxxx` | id loa: `r1_` + 12 ký tự hex của MAC Wi-Fi, viết thường, bỏ dấu `:` | `adb shell cat /sys/class/net/wlan0/address`. Ví dụ MAC `00:11:22:33:44:55` → `r1_001122334455` |
-| `/opt/qizo/hub/data/setup` | thư mục setup trên máy chủ | đường dẫn repo trên máy chủ, cộng `hub/data/setup` |
+| `/opt/qzplay/hub/data/setup` | thư mục setup trên máy chủ | đường dẫn repo trên máy chủ, cộng `hub/data/setup` |
 | `media_player.loa_r1_vi_du` | thực thể media_player của loa trong Home Assistant | Home Assistant → Cài đặt → Thiết bị & dịch vụ → Thực thể |
 
 Mã nguồn của loa có sẵn `YOUR_SPEAKER_IP`, `YOUR_SERVER_IP` và `YOUR_SSH_USER`: các biến môi trường bên dưới đặt giá trị thật, không cần sửa mã.
@@ -21,7 +21,7 @@ Mã nguồn của loa có sẵn `YOUR_SPEAKER_IP`, `YOUR_SERVER_IP` và `YOUR_SS
 
 | Tình huống | Cách |
 |---|---|
-| Loa mới/chưa có QiZo, có ADB | Cách A: lệnh ADB chạy `install.sh` từ hub |
+| Loa mới/chưa có QZPLAY, có ADB | Cách A: lệnh ADB chạy `install.sh` từ hub |
 | Loa đã có AI BOX, muốn đẩy trang 8090 | Cách B: `speaker-page/build_and_install.py` |
 | Loa đã có R1 Link | Cách C: cập nhật OTA từ hub (nút Cập nhật trong app) |
 
@@ -34,17 +34,17 @@ Trên máy dựng (PC của bạn), cần có sẵn hai file, do bước build t
 Đặt biến môi trường rồi chạy (ví dụ dùng bash/Git Bash):
 
 ```sh
-export QIZO_SSH=myuser@192.168.1.50
-export QIZO_SETUP_DIR=/opt/qizo/hub/data/setup
+export QZPLAY_SSH=myuser@192.168.1.50
+export QZPLAY_SETUP_DIR=/opt/qzplay/hub/data/setup
 python3 setup/build_setup.py
 ```
 
-Script dựng `VERSION`, `VERSIONS`, `SHA256SUMS`, `manifest.json`, `install.sh`, `R1Link.apk`, `playmusic.tar` rồi tải lên máy chủ bằng `scp`. Máy chủ cần quyền `sudo` để ghi vào `QIZO_SETUP_DIR`.
+Script dựng `VERSION`, `VERSIONS`, `SHA256SUMS`, `manifest.json`, `install.sh`, `R1Link.apk`, `playmusic.tar` rồi tải lên máy chủ bằng `scp`. Máy chủ cần quyền `sudo` để ghi vào `QZPLAY_SETUP_DIR`.
 
 **Kiểm tra bước này đã đúng:**
 
 ```sh
-ssh myuser@192.168.1.50 "cat /opt/qizo/hub/data/setup/VERSION"
+ssh myuser@192.168.1.50 "cat /opt/qzplay/hub/data/setup/VERSION"
 curl -s http://192.168.1.50:8102/setup/VERSION
 ```
 
@@ -99,8 +99,8 @@ Script nói chuyện với shell của AI BOX qua WebSocket **cổng 8080 không
 Cách 1, qua SSH tới máy chủ (đọc file chỉ đọc trên máy chủ):
 
 ```sh
-export QIZO_SSH_HOST=myuser@192.168.1.50
-export QIZO_WEBHOOK_FILE=/opt/qizo/hub/data/ha-webhook-id
+export QZPLAY_SSH_HOST=myuser@192.168.1.50
+export QZPLAY_WEBHOOK_FILE=/opt/qzplay/hub/data/ha-webhook-id
 ```
 
 Cách 2, đặt trực tiếp id (chỉ id, không phải URL):
@@ -151,14 +151,14 @@ curl -s http://192.168.1.60:8095/pair
 
 ## Gỡ hoặc khôi phục
 
-Loa vẫn là loa AI BOX gốc khi bạn không cài QiZo. Gỡ R1 Link và trang 8090 bằng cách xoá thư mục `/sdcard/playmusic` và dịch vụ R1 Link trong Cài đặt Android (hoặc `pm uninstall com.example.qizo.r1link` qua ADB).
+Loa vẫn là loa AI BOX gốc khi bạn không cài QZPLAY. Gỡ R1 Link và trang 8090 bằng cách xoá thư mục `/sdcard/playmusic` và dịch vụ R1 Link trong Cài đặt Android (hoặc `pm uninstall com.example.qzplay.r1link` qua ADB).
 
-**Cảnh báo:** đây là thao tác trên loa của bạn. Làm cẩn thận, và chỉ xoá đúng gói `com.example.qizo.r1link`, không xoá `info.dourok.voicebot`.
+**Cảnh báo:** đây là thao tác trên loa của bạn. Làm cẩn thận, và chỉ xoá đúng gói `com.example.qzplay.r1link`, không xoá `info.dourok.voicebot`.
 
 **Kiểm tra sau khi gỡ:**
 
 ```sh
-adb shell pm path com.example.qizo.r1link
+adb shell pm path com.example.qzplay.r1link
 ```
 
 Mong đợi: không có dòng `package:` nào (gói đã gỡ). `adb shell pm path info.dourok.voicebot` vẫn có dòng `package:`.

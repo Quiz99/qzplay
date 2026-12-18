@@ -1,6 +1,6 @@
 # 14. Khoá, mật khẩu và token: cái nào cần, lấy ở đâu, điền vào đâu
 
-Trang này liệt kê **mọi** khoá, mật khẩu và token mà mã QiZo đọc hoặc sinh ra. Mỗi mục ghi rõ: dùng để làm gì, bắt buộc hay tuỳ chọn (thiếu thì tính năng nào tắt), lấy ở đâu, điền vào biến nào, khởi động lại gì, lệnh kiểm tra và lưu ý bảo mật.
+Trang này liệt kê **mọi** khoá, mật khẩu và token mà mã QZPLAY đọc hoặc sinh ra. Mỗi mục ghi rõ: dùng để làm gì, bắt buộc hay tuỳ chọn (thiếu thì tính năng nào tắt), lấy ở đâu, điền vào biến nào, khởi động lại gì, lệnh kiểm tra và lưu ý bảo mật.
 
 Nguyên tắc chung: **không** ghi bí mật vào mã nguồn, không commit `.env`, không gửi bí mật qua ảnh chụp hay log.
 
@@ -141,7 +141,7 @@ Nguyên tắc chung: **không** ghi bí mật vào mã nguồn, không commit `.
 - **File bí mật:** `~/.cloudflared/cert.pem` và `~/.cloudflared/<UUID>.json`. Ai có hai file này có thể chạy tunnel của bạn.
 - **Điền vào:** `/etc/cloudflared/config.yml` (đường dẫn file `credentials-file`).
 - **Kiểm tra:** `sudo systemctl status cloudflared --no-pager` và `curl -s -o /dev/null -w '%{http_code}\n' https://r1.example.com/`.
-- **Lưu ý:** `chmod 600` cho hai file. Không copy sang máy khác mà không cần thiết. Nếu nghi lộ: `cloudflared tunnel delete qizo`, rồi tạo tunnel mới (**cần xác nhận** thao tác xoá trên bản cloudflared bạn dùng).
+- **Lưu ý:** `chmod 600` cho hai file. Không copy sang máy khác mà không cần thiết. Nếu nghi lộ: `cloudflared tunnel delete qzplay`, rồi tạo tunnel mới (**cần xác nhận** thao tác xoá trên bản cloudflared bạn dùng).
 
 ## 9. Khoá ký APK (`android/keystore/r1.jks`, `pass.txt`)
 
@@ -153,19 +153,19 @@ Nguyên tắc chung: **không** ghi bí mật vào mã nguồn, không commit `.
 
 ## 10. Khoá ký Windows (tuỳ chọn, ngoài repo)
 
-- **Dùng để:** ký `QiZo.exe` để giảm cảnh báo SmartScreen.
+- **Dùng để:** ký `QZPLAY.exe` để giảm cảnh báo SmartScreen.
 - **Bắt buộc:** không.
 - **Lấy ở đâu:** chứng chỉ code-signing của riêng bạn (mua từ nhà cung cấp chứng chỉ). **Repo không có khoá này**, và không được commit chứng chỉ.
 - **Điền vào:** dòng lệnh `signtool sign ...` của bạn, chạy ngoài repo. **Cần xác nhận** quy trình ký khi bạn dựng bản Windows (`build_win.py` chưa có trong repo).
 
 ## 11. SSH tới máy chủ (tuỳ chọn)
 
-- **Dùng để:** `setup/build_setup.py` và `karaoke/build_lib.sh` đẩy file lên máy chủ hub bằng `scp`/`ssh`. `speaker-page/build_and_install.py` đọc id webhook qua SSH (`QIZO_SSH_HOST`).
+- **Dùng để:** `setup/build_setup.py` và `karaoke/build_lib.sh` đẩy file lên máy chủ hub bằng `scp`/`ssh`. `speaker-page/build_and_install.py` đọc id webhook qua SSH (`QZPLAY_SSH_HOST`).
 - **Bắt buộc:** không; chỉ khi dùng các script đó.
 - **Cách làm:** dùng **khoá SSH** (không đặt mật khẩu trong script). Đặt biến môi trường khi chạy:
   ```sh
-  export QIZO_SSH=myuser@192.168.1.50
-  export QIZO_SETUP_DIR=/opt/qizo/hub/data/setup
+  export QZPLAY_SSH=myuser@192.168.1.50
+  export QZPLAY_SETUP_DIR=/opt/qzplay/hub/data/setup
   ```
 - **Kiểm tra:** `ssh myuser@192.168.1.50 'echo ok'` phải in `ok` mà không hỏi mật khẩu.
 

@@ -6,9 +6,9 @@ Repo có ba app Android, **không dùng Gradle**. Mỗi app có `build_apk.py` c
 
 | Giá trị mẫu | Bạn thay bằng | Thay ở file nào | Lấy ở đâu |
 |---|---|---|---|
-| `r1.example.com` | tên miền HTTPS của hub | `android/src/com/example/qizo/r1playmusic/Installer.java`, `MainActivity.java`; `r1link-app/src/.../Ota.java`, `Player.java` (thay `YOUR_DOMAIN`) | [docs/13](13-truy-cap-tu-xa.md) |
+| `r1.example.com` | tên miền HTTPS của hub | `android/src/com/example/qzplay/r1playmusic/Installer.java`, `MainActivity.java`; `r1link-app/src/.../Ota.java`, `Player.java` (thay `YOUR_DOMAIN`) | [docs/13](13-truy-cap-tu-xa.md) |
 | `r1loa.example.com` | tên miền trang 8090 của loa (tuỳ chọn) | `android/build_apk.py` (`page_host`, cờ mặc định), `MainActivity.java` (thay `YOUR_LOA_DOMAIN`) | tên miền của bạn; có thể bỏ |
-| `r1user.example.com` | tên miền bản QiZo Lite (tuỳ chọn) | `android/build_apk.py` (cờ `user`, `YOUR_USER_DOMAIN`) | tên miền của bạn |
+| `r1user.example.com` | tên miền bản QZPLAY Lite (tuỳ chọn) | `android/build_apk.py` (cờ `user`, `YOUR_USER_DOMAIN`) | tên miền của bạn |
 | `192.168.1.50` | IP LAN máy chủ hub | `android/build_apk.py`, `MainActivity.java` (`HUB`) | [docs/02](02-yeu-cau.md) |
 | `192.168.1.60` | IP LAN loa | `android/build_apk.py` (`host` của bản `loa`), `karaoke/.../MicActivity.java` | [docs/02](02-yeu-cau.md) |
 
@@ -88,18 +88,18 @@ Mong đợi: sau khi bạn đã thay hết, lệnh không in dòng nào. Nếu c
 
 ## Đổi package name (khuyến nghị khi chia sẻ công khai)
 
-`com.example.qizo.*` là tên gói mẫu trong repo (không phải tên miền thật của ai). Nếu bạn phát hành app dưới tên riêng, hãy đổi `com.example.qizo` sang tên miền ngược của bạn (ví dụ `com.tenban.qizo`). Các chỗ phải đổi:
+`com.example.qzplay.*` là tên gói mẫu trong repo (không phải tên miền thật của ai). Nếu bạn phát hành app dưới tên riêng, hãy đổi `com.example.qzplay` sang tên miền ngược của bạn (ví dụ `com.tenban.qzplay`). Các chỗ phải đổi:
 
-- `android/AndroidManifest.xml`, `r1link-app/AndroidManifest.xml`, `karaoke/AndroidManifest.xml` (thuộc tính `package`, và action `com.example.qizo.r1link.KICK`);
-- thư mục nguồn `android/src/com/example/qizo/`, `r1link-app/src/com/example/qizo/`, `karaoke/src/com/example/qizo/` (đổi tên theo package, ví dụ `git mv`);
-- các chuỗi `com.example.qizo.` trong `.java`, `android/build_apk.py`, `karaoke/build_apk.py` (gồm đoạn thay package khi chép `Ws.java`);
-- tên hàm JNI trong `karaoke/jni/fast.c` (`Java_com_example_qizo_r1karaoke_...`, dấu chấm đổi thành `_`);
+- `android/AndroidManifest.xml`, `r1link-app/AndroidManifest.xml`, `karaoke/AndroidManifest.xml` (thuộc tính `package`, và action `com.example.qzplay.r1link.KICK`);
+- thư mục nguồn `android/src/com/example/qzplay/`, `r1link-app/src/com/example/qzplay/`, `karaoke/src/com/example/qzplay/` (đổi tên theo package, ví dụ `git mv`);
+- các chuỗi `com.example.qzplay.` trong `.java`, `android/build_apk.py`, `karaoke/build_apk.py` (gồm đoạn thay package khi chép `Ws.java`);
+- tên hàm JNI trong `karaoke/jni/fast.c` (`Java_com_example_qzplay_r1karaoke_...`, dấu chấm đổi thành `_`);
 - `setup/install.sh`, `hub/www/cai.html` (`pm path`, `am startservice`, `dumpsys package`);
 - `docs/04`, `docs/08` và các lệnh `adb` trong tài liệu.
 
 Lưu ý: đổi package làm app mới không cập nhật được bản cũ đã cài; loa cũng phải cài lại.
 
-**Kiểm tra bước này đã đúng:** `grep -rn "com.example.qizo" . --exclude-dir=.git | wc -l` cho ra số khác 0 trước khi đổi, và `0` sau khi đổi (trừ khi bạn cố ý giữ). Chạy `grep -rn "com/example/qizo\|com_example_qizo" . --exclude-dir=.git` để bắt cả đường dẫn thư mục và tên hàm JNI.
+**Kiểm tra bước này đã đúng:** `grep -rn "com.example.qzplay" . --exclude-dir=.git | wc -l` cho ra số khác 0 trước khi đổi, và `0` sau khi đổi (trừ khi bạn cố ý giữ). Chạy `grep -rn "com/example/qzplay\|com_example_qzplay" . --exclude-dir=.git` để bắt cả đường dẫn thư mục và tên hàm JNI.
 
 ## Cài lên điện thoại
 
@@ -109,4 +109,4 @@ adb install -r android/dist/PlayMusicR1.apk
 
 Hoặc chép file APK sang máy và mở để cài (bật "Cài ứng dụng không rõ nguồn gốc" cho trình quản lý tệp).
 
-**Kiểm tra bước này đã đúng:** lệnh `adb install` in `Success`. Trên điện thoại, mở ứng dụng QiZo và thấy màn hình chính.
+**Kiểm tra bước này đã đúng:** lệnh `adb install` in `Success`. Trên điện thoại, mở ứng dụng QZPLAY và thấy màn hình chính.

@@ -94,7 +94,7 @@ Mong đợi: `200`. Nếu `404`, id webhook sai hoặc automation chưa bật. N
 
 Thêm `script_hoi_ai.yaml` vào `scripts.yaml` (hoặc include) và đặt `hoi_ai.py` làm dịch vụ theo cách bạn chạy HA (ví dụ `python_script`).
 
-**Kiểm tra bước này đã đúng:** chạy script `script.hoi_ai_thong_minh` trong HA với câu hỏi thử "xin chào". Mong đợi: có câu trả lời ngắn được đọc hoặc hiện trong nhật ký. Lưu ý: `/api/brain` của hub **chỉ nhận yêu cầu từ `127.0.0.1`** (xem `hub/hub.py`), nên HA phải chạy **trên cùng máy chủ** với hub (ví dụ HA chạy Docker với mạng `host` trên máy chủ QiZo). Nếu HA chạy máy khác, tính năng này không dùng được như hiện trạng.
+**Kiểm tra bước này đã đúng:** chạy script `script.hoi_ai_thong_minh` trong HA với câu hỏi thử "xin chào". Mong đợi: có câu trả lời ngắn được đọc hoặc hiện trong nhật ký. Lưu ý: `/api/brain` của hub **chỉ nhận yêu cầu từ `127.0.0.1`** (xem `hub/hub.py`), nên HA phải chạy **trên cùng máy chủ** với hub (ví dụ HA chạy Docker với mạng `host` trên máy chủ QZPLAY). Nếu HA chạy máy khác, tính năng này không dùng được như hiện trạng.
 
 ## 7.5. Theo IP loa qua MQTT (tuỳ chọn)
 

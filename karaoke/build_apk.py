@@ -29,8 +29,8 @@ shutil.rmtree(OUT, ignore_errors=True)
 DIST.mkdir(exist_ok=True)
 run(tool("aapt2"), "link", "-I", JAR, "--manifest", HERE / "AndroidManifest.xml", "-o", OUT / "base.apk")
 (OUT / "gen").mkdir()
-ws = HERE.parent / "r1link-app" / "src" / "com" / "example" / "qizo" / "r1link" / "Ws.java"       # dùng chung với R1 Link
-(OUT / "gen" / "Ws.java").write_text(ws.read_text(encoding="utf-8").replace("package com.example.qizo.r1link;", "package com.example.qizo.r1karaoke;"), encoding="utf-8")
+ws = HERE.parent / "r1link-app" / "src" / "com" / "example" / "qzplay" / "r1link" / "Ws.java"       # dùng chung với R1 Link
+(OUT / "gen" / "Ws.java").write_text(ws.read_text(encoding="utf-8").replace("package com.example.qzplay.r1link;", "package com.example.qzplay.r1karaoke;"), encoding="utf-8")
 sources = [str(p) for p in (HERE / "src").rglob("*.java")] + [str(OUT / "gen" / "Ws.java")]
 run("javac", "-encoding", "UTF-8", "-source", "8", "-target", "8", "-bootclasspath", JAR, "-classpath",
     BT / "core-lambda-stubs.jar", "-Xlint:-options", "-d", OUT / "classes", *sources)

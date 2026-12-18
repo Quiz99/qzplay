@@ -1,5 +1,5 @@
 /* Play Media — điều khiển loa từ mọi nơi (https://YOUR_DOMAIN/app/).
-   Mỗi máy (app QiZo hoặc trình duyệt) có mã máy riêng và token riêng; mỗi người có danh sách loa riêng.
+   Mỗi máy (app QZPLAY hoặc trình duyệt) có mã máy riêng và token riêng; mỗi người có danh sách loa riêng.
    Thêm loa: mã loa (6 ký tự cuối MAC) -> "Lấy mã" -> loa đọc to 6 số -> nhập -> xong. */
 (() => {
   const PARAMS = new URLSearchParams(location.search);
@@ -14,7 +14,7 @@
       if (!d) { d = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); localStorage.setItem(KEY_DEVICE, d); }
       return d;
     },
-    name: () => (App && App.deviceName ? App.deviceName() : /QiZoWindows/.test(navigator.userAgent) ? "Máy tính Windows" : /iPhone|iPad/.test(navigator.userAgent) ? "iPhone" : "Trình duyệt"),
+    name: () => (App && App.deviceName ? App.deviceName() : /QZPLAYWindows/.test(navigator.userAgent) ? "Máy tính Windows" : /iPhone|iPad/.test(navigator.userAgent) ? "iPhone" : "Trình duyệt"),
   };
 
   const box = document.createElement("div");
@@ -123,7 +123,7 @@
     };
     fill();
     // Safari trên iPhone, chưa cài ra màn hình chính: hiện hướng dẫn một lần (bấm "Để sau" thì nhắc lại sau 7 ngày)
-    const seen = +localStorage.getItem("qizo-ios-guide") || 0;
+    const seen = +localStorage.getItem("qzplay-ios-guide") || 0;
     if (IOS && !STANDALONE && !App && !IN_APP && Date.now() - seen > 7 * 864e5) setTimeout(async () => iosGuide(await carry()), 2500);
     window.R1AppControl = (what) => {
       const bridge = card._aibox;
@@ -208,7 +208,7 @@
   const STANDALONE = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   const IN_APP = /FBAN|FBAV|FB_IAB|Messenger|Zalo|Instagram|Line\//i.test(UA);
   const iosApp = async (back) => {
-    const h2 = el("h2", "font-weight:500; margin:0 0 8px", "Đưa QiZo ra màn hình chính");
+    const h2 = el("h2", "font-weight:500; margin:0 0 8px", "Đưa QZPLAY ra màn hình chính");
     const step = (n, text) => { const p = el("div", "display:flex; gap:12px; margin:14px 0"); p.append(el("b", "flex:none; width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:#cc0000", String(n)), el("div", "", text)); return p; };
     const quit = el("button", BTN2, "Quay lại"); quit.onclick = back;
     if (IN_APP) {
@@ -220,7 +220,7 @@
     }
     show(h2, el("p", "color:#bbb", "Đang chuẩn bị…"));
     const ready = await carry();
-    show(h2, step(1, "Bấm nút Chia sẻ (hình vuông có mũi tên lên). Không thấy thì bấm dấu ba chấm trước."), step(2, "Chọn Thêm vào MH chính."), step(3, "Bấm Thêm. Từ giờ mở bằng biểu tượng QiZo."),
+    show(h2, step(1, "Bấm nút Chia sẻ (hình vuông có mũi tên lên). Không thấy thì bấm dấu ba chấm trước."), step(2, "Chọn Thêm vào MH chính."), step(3, "Bấm Thêm. Từ giờ mở bằng biểu tượng QZPLAY."),
       el("p", "color:#bbb; font-size:14px", ready ? "Các loa đã thêm sẽ có sẵn trong đó." : "Lần đầu mở cần thêm loa lại."), quit);
     iosGuide(ready);
   };
@@ -251,7 +251,7 @@
     add: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
   };
   const iosGuide = (ready, onClose) => {
-    if (document.getElementById("qizo-ios-guide")) return;
+    if (document.getElementById("qzplay-ios-guide")) return;
     // trình duyệt nào, nút ở đâu
     const where = CHROME_IOS || IPAD ? "top" : SAFARI_VER >= 26 ? "corner" : "bottom";
     const steps = where === "corner"
@@ -259,34 +259,34 @@
       : [["share", where === "top" ? "Bấm nút <b>Chia sẻ</b> ở góc trên bên phải (mũi tên chỉ)" : "Bấm nút <b>Chia sẻ</b> ở giữa thanh dưới (mũi tên chỉ)"],
          ["add", "Kéo xuống, bấm <b>Thêm vào MH chính</b>"], ["done", "Bấm <b>Thêm</b> ở góc trên bên phải"]];
     const o = document.createElement("div");
-    o.id = "qizo-ios-guide";
+    o.id = "qzplay-ios-guide";
     o.innerHTML = `<style>
-#qizo-ios-guide{position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.78);color:#fff;font:16px/1.45 -apple-system,Roboto,Arial,sans-serif;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-#qizo-ios-guide .card{position:absolute;left:16px;right:16px;${where === "top" ? "top:120px" : "top:max(40px,env(safe-area-inset-top))"};max-width:440px;margin:auto;background:#1c1c1e;border-radius:22px;padding:20px 18px 14px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
-#qizo-ios-guide h3{margin:0 0 4px;font-size:20px;display:flex;align-items:center;gap:10px}
-#qizo-ios-guide h3 img{width:36px;height:36px;border-radius:9px}
-#qizo-ios-guide .sub{color:#aaa;font-size:14px;margin:0 0 10px}
-#qizo-ios-guide ol{list-style:none;margin:0;padding:0}
-#qizo-ios-guide li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #2c2c2e}
-#qizo-ios-guide .n{flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#ff3fa4,#3fc8ff);text-align:center;line-height:26px;font-weight:700;font-size:14px}
-#qizo-ios-guide .ic{flex:none;width:40px;height:40px;border-radius:10px;background:#2c2c2e;display:flex;align-items:center;justify-content:center;color:#3fa9ff}
-#qizo-ios-guide .ic.empty{background:none}
-#qizo-ios-guide .ok{display:block;width:100%;margin:12px 0 0;padding:13px;border:0;border-radius:999px;background:#2c2c2e;color:#fff;font-size:15px}
-#qizo-ios-guide .arrow{position:absolute;width:64px;height:64px;color:#ff4fb0;filter:drop-shadow(0 0 10px rgba(255,60,170,.9));animation:qz-bob 1s ease-in-out infinite}
-#qizo-ios-guide .arrow.bottom{left:50%;margin-left:-32px;bottom:calc(8px + env(safe-area-inset-bottom))}
-#qizo-ios-guide .arrow.corner{right:6px;bottom:calc(8px + env(safe-area-inset-bottom))}
-#qizo-ios-guide .arrow.top{right:14px;top:6px;transform:rotate(180deg);animation-name:qz-bob-up}
+#qzplay-ios-guide{position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.78);color:#fff;font:16px/1.45 -apple-system,Roboto,Arial,sans-serif;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#qzplay-ios-guide .card{position:absolute;left:16px;right:16px;${where === "top" ? "top:120px" : "top:max(40px,env(safe-area-inset-top))"};max-width:440px;margin:auto;background:#1c1c1e;border-radius:22px;padding:20px 18px 14px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#qzplay-ios-guide h3{margin:0 0 4px;font-size:20px;display:flex;align-items:center;gap:10px}
+#qzplay-ios-guide h3 img{width:36px;height:36px;border-radius:9px}
+#qzplay-ios-guide .sub{color:#aaa;font-size:14px;margin:0 0 10px}
+#qzplay-ios-guide ol{list-style:none;margin:0;padding:0}
+#qzplay-ios-guide li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #2c2c2e}
+#qzplay-ios-guide .n{flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#ff3fa4,#3fc8ff);text-align:center;line-height:26px;font-weight:700;font-size:14px}
+#qzplay-ios-guide .ic{flex:none;width:40px;height:40px;border-radius:10px;background:#2c2c2e;display:flex;align-items:center;justify-content:center;color:#3fa9ff}
+#qzplay-ios-guide .ic.empty{background:none}
+#qzplay-ios-guide .ok{display:block;width:100%;margin:12px 0 0;padding:13px;border:0;border-radius:999px;background:#2c2c2e;color:#fff;font-size:15px}
+#qzplay-ios-guide .arrow{position:absolute;width:64px;height:64px;color:#ff4fb0;filter:drop-shadow(0 0 10px rgba(255,60,170,.9));animation:qz-bob 1s ease-in-out infinite}
+#qzplay-ios-guide .arrow.bottom{left:50%;margin-left:-32px;bottom:calc(8px + env(safe-area-inset-bottom))}
+#qzplay-ios-guide .arrow.corner{right:6px;bottom:calc(8px + env(safe-area-inset-bottom))}
+#qzplay-ios-guide .arrow.top{right:14px;top:6px;transform:rotate(180deg);animation-name:qz-bob-up}
 @keyframes qz-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
 @keyframes qz-bob-up{0%,100%{transform:rotate(180deg) translateY(0)}50%{transform:rotate(180deg) translateY(12px)}}
 </style>
-<div class="card" role="dialog" aria-label="Đưa QiZo ra màn hình chính">
-  <h3><img src="/app/app-180.png" alt="">Đưa QiZo ra màn hình chính</h3>
-  <p class="sub">${ready ? "Mở bằng biểu tượng QiZo như một app, các loa đã thêm có sẵn." : "Mở bằng biểu tượng QiZo như một app."}</p>
+<div class="card" role="dialog" aria-label="Đưa QZPLAY ra màn hình chính">
+  <h3><img src="/app/app-180.png" alt="">Đưa QZPLAY ra màn hình chính</h3>
+  <p class="sub">${ready ? "Mở bằng biểu tượng QZPLAY như một app, các loa đã thêm có sẵn." : "Mở bằng biểu tượng QZPLAY như một app."}</p>
   <ol>${steps.map(([icon, text], i) => `<li><span class="n">${i + 1}</span><span class="ic${icon ? "" : " empty"}">${icon ? ICON[icon] : ""}</span><span>${text}</span></li>`).join("")}</ol>
   <button class="ok" type="button">Để sau</button>
 </div>
 <svg class="arrow ${where}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22 3.5 12.5h5.5V2h6v10.5h5.5z"/></svg>`;
-    const close = () => { o.remove(); localStorage.setItem("qizo-ios-guide", String(Date.now())); if (onClose) onClose(); };
+    const close = () => { o.remove(); localStorage.setItem("qzplay-ios-guide", String(Date.now())); if (onClose) onClose(); };
     o.querySelector(".ok").onclick = close;
     document.body.append(o);
   };

@@ -1,10 +1,10 @@
 # Miễn trừ trách nhiệm (DISCLAIMER)
 
-Tài liệu này bổ sung cho [LICENSE](LICENSE) (GPL-3.0-or-later) và [README](README.md). Đọc trước khi cài đặt hoặc sử dụng QiZo.
+Tài liệu này bổ sung cho [LICENSE](LICENSE) (GPL-3.0-or-later) và [README](README.md). Đọc trước khi cài đặt hoặc sử dụng QZPLAY.
 
 ## 1. Phần mềm "nguyên trạng", không bảo hành
 
-QiZo được cung cấp **"NGUYÊN TRẠNG"** (AS IS), **không có bảo hành** dưới bất kỳ hình thức nào, kể cả bảo đảm ngầm về khả năng bán được hoặc phù hợp với mục đích cụ thể. Xem điều 15 (Disclaimer of Warranty) và điều 16 (Limitation of Liability) của GPL-3.0 trong [LICENSE](LICENSE). Bạn tự chịu rủi ro khi sử dụng.
+QZPLAY được cung cấp **"NGUYÊN TRẠNG"** (AS IS), **không có bảo hành** dưới bất kỳ hình thức nào, kể cả bảo đảm ngầm về khả năng bán được hoặc phù hợp với mục đích cụ thể. Xem điều 15 (Disclaimer of Warranty) và điều 16 (Limitation of Liability) của GPL-3.0 trong [LICENSE](LICENSE). Bạn tự chịu rủi ro khi sử dụng.
 
 ## 2. Phạm vi trách nhiệm của QZAI
 
@@ -14,11 +14,11 @@ QZAI (tác giả và chủ bản quyền) **không chịu trách nhiệm** về:
 - mất bảo hành của thiết bị;
 - mất dữ liệu trên loa, điện thoại, máy chủ hoặc máy tính, kể cả cấu hình, tài khoản, bản sao lưu AI BOX;
 - lộ mạng nhà, lộ máy chủ hoặc truy cập trái phép do cấu hình sai, mật khẩu yếu, cổng mở hoặc tunnel không an toàn;
-- thiệt hại gián tiếp, ngẫu nhiên hoặc phát sinh từ việc dùng QiZo.
+- thiệt hại gián tiếp, ngẫu nhiên hoặc phát sinh từ việc dùng QZPLAY.
 
 ## 3. Không liên kết
 
-QiZo **không liên kết**, không được bảo trợ và không được xác nhận bởi:
+QZPLAY **không liên kết**, không được bảo trợ và không được xác nhận bởi:
 
 - Phicomm hoặc nhà sản xuất loa;
 - nhà phát triển AI BOX (gói `info.dourok.voicebot`) và các gói firmware đi kèm;
@@ -29,8 +29,8 @@ Tên và nhãn hiệu thuộc về chủ sở hữu tương ứng. Việc nhắc
 
 ## 4. Tuân thủ điều khoản và luật
 
-- Bạn tự tuân thủ điều khoản dịch vụ của YouTube, Google, nhà cung cấp AI và mọi dịch vụ khác bạn dùng cùng QiZo.
-- Bạn tự tuân thủ luật bản quyền và luật về phát nội dung tại nơi bạn sinh sống. QiZo không lưu, không tải và không phân phối video.
+- Bạn tự tuân thủ điều khoản dịch vụ của YouTube, Google, nhà cung cấp AI và mọi dịch vụ khác bạn dùng cùng QZPLAY.
+- Bạn tự tuân thủ luật bản quyền và luật về phát nội dung tại nơi bạn sinh sống. QZPLAY không lưu, không tải và không phân phối video.
 - Bạn tự chịu trách nhiệm về nội dung bạn phát, hỏi hoặc chia sẻ qua hệ thống.
 
 ## 5. Bảo mật
@@ -41,8 +41,8 @@ Tên và nhãn hiệu thuộc về chủ sở hữu tương ứng. Việc nhắc
 
 ## 6. Can thiệp vào loa
 
-Cài QiZo, cập nhật, sao lưu hoặc gỡ bỏ trên loa là **can thiệp vào thiết bị của bạn**. Bạn tự chịu rủi ro. Làm theo hướng dẫn, sao lưu trước, và chỉ làm trên thiết bị do bạn sở hữu hoặc được phép sử dụng.
+Cài QZPLAY, cập nhật, sao lưu hoặc gỡ bỏ trên loa là **can thiệp vào thiết bị của bạn**. Bạn tự chịu rủi ro. Làm theo hướng dẫn, sao lưu trước, và chỉ làm trên thiết bị do bạn sở hữu hoặc được phép sử dụng.
 
 ## 7. Không phải sản phẩm thương mại
 
-QiZo là dự án tự host, không cung cấp dịch vụ hỗ trợ, cam kết thời gian hoạt động hay cam kết tương thích với mọi phiên bản AI BOX hoặc Home Assistant.
+QZPLAY là dự án tự host, không cung cấp dịch vụ hỗ trợ, cam kết thời gian hoạt động hay cam kết tương thích với mọi phiên bản AI BOX hoặc Home Assistant.

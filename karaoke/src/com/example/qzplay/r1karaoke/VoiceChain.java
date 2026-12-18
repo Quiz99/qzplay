@@ -1,4 +1,4 @@
-package com.example.qizo.r1karaoke;
+package com.example.qzplay.r1karaoke;
 
 /**
  * Chuỗi xử lý giọng hát trên điện thoại (48 kHz, mono), chạy trước khi gửi sang loa:

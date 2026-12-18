@@ -1,4 +1,4 @@
-package com.example.qizo.r1link;
+package com.example.qzplay.r1link;
 
 import android.app.AlarmManager;
 import android.app.PendingIntent;
@@ -22,7 +22,7 @@ import java.util.Locale;
  * vào r1/&lt;id&gt;/state (giữ lại), r1/&lt;id&gt;/online = online/offline, và khai báo
  * thiết bị cho Home Assistant (MQTT discovery). Chỉ nhận lệnh an toàn: refresh, ping.
  *
- * Cấu hình (một lần, lưu vào máy): am startservice -n com.example.qizo.r1link/.LinkService
+ * Cấu hình (một lần, lưu vào máy): am startservice -n com.example.qzplay.r1link/.LinkService
  *   --es host YOUR_SERVER_IP --ei port 1883 --es pass &lt;mật khẩu&gt;   (user mặc định = id)
  */
 public class LinkService extends Service {
@@ -81,7 +81,7 @@ public class LinkService extends Service {
     /** Hẹn giờ 5 phút gọi lại dịch vụ, phòng khi hệ thống dừng nó. */
     private void scheduleKick() {
         AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
-        Intent k = new Intent("com.example.qizo.r1link.KICK").setClass(this, BootReceiver.class);
+        Intent k = new Intent("com.example.qzplay.r1link.KICK").setClass(this, BootReceiver.class);
         PendingIntent pi = PendingIntent.getBroadcast(this, 0, k, PendingIntent.FLAG_UPDATE_CURRENT);
         am.setInexactRepeating(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + 300000, 300000, pi);
     }

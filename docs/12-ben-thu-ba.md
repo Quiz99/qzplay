@@ -1,14 +1,14 @@
 # 12. Phần mềm bên thứ ba, nguồn và tác giả
 
-QiZo **không chứa** mã, APK, model hay dữ liệu của các dự án dưới đây. Bạn cần cài riêng, theo hướng dẫn của tác giả. Liên kết chỉ là điểm bắt đầu; luôn kiểm tra giấy phép trước khi dùng.
+QZPLAY **không chứa** mã, APK, model hay dữ liệu của các dự án dưới đây. Bạn cần cài riêng, theo hướng dẫn của tác giả. Liên kết chỉ là điểm bắt đầu; luôn kiểm tra giấy phép trước khi dùng.
 
 Quy ước trong các bảng:
 - **Link** chỉ ghi khi đã kiểm chứng (kho mã, trang chính thức). Ô ghi **"cần chủ dự án bổ sung"** nghĩa là repo chưa xác minh được nguồn; **không** tự điền link đoán.
 - **Giấy phép** ghi theo kho mã trên GitHub khi có (mục "đã kiểm trên GitHub"). Ô ghi "cần xác nhận" nghĩa là chưa kiểm được; đọc file LICENSE của dự án trước khi dùng hoặc phát hành lại.
 
-## Bảng A: Cần tự cài (bên thứ ba bạn phải có để chạy QiZo)
+## Bảng A: Cần tự cài (bên thứ ba bạn phải có để chạy QZPLAY)
 
-| Thành phần | Tác giả / tổ chức | Link gốc | Giấy phép | Dùng để làm gì trong QiZo | Cài ở đâu |
+| Thành phần | Tác giả / tổ chức | Link gốc | Giấy phép | Dùng để làm gì trong QZPLAY | Cài ở đâu |
 |---|---|---|---|---|---|
 | **AI BOX** (gói `info.dourok.voicebot`, firmware loa Phicomm R1) | cần chủ dự án bổ sung | cần chủ dự án bổ sung | của nhà cung cấp/firmware, không kèm repo | hệ điều hành của loa; cổng 8080 (shell) và 8082 (WebSocket) cho R1 Link | [docs/04](04-cai-loa.md); sao lưu: [docs/15](15-sao-luu-ai-box.md) |
 | **VBot** (dịch vụ nhạc cục bộ, `127.0.0.1:8081`) | cần chủ dự án bổ sung (tên dự án và tác giả) | cần chủ dự án bổ sung | cần xác nhận | nhạc trên trang Play Media (`speaker-page/api.sh`) | [docs/04](04-cai-loa.md) (cần có trên loa) |
@@ -32,8 +32,8 @@ Quy ước trong các bảng:
 | **JDK 17** | OpenJDK | https://openjdk.org | GPL-2.0 với ngoại lệ Classpath (cần xác nhận bản bạn cài) | `javac`, `keytool` | [docs/05](05-app-android.md) |
 | **.NET SDK** (net48) | Microsoft / .NET Foundation | https://dotnet.microsoft.com | MIT (cần xác nhận với gói bạn cài) | build app Windows | [docs/06](06-app-windows.md) |
 | **WebView2 Runtime** | Microsoft | https://developer.microsoft.com/microsoft-edge/webview2/ | điều khoản của Microsoft (cần xác nhận) | cửa sổ app PC (thường có sẵn trên Windows 11) | [docs/06](06-app-windows.md) |
-| **Microsoft.Web.WebView2** (NuGet) | Microsoft | https://www.nuget.org/packages/Microsoft.Web.WebView2 | cần xác nhận | thư viện WebView2 cho WinForms | `windows/src/QiZo.csproj` (`dotnet restore`) |
-| **Microsoft.NETFramework.ReferenceAssemblies** (NuGet) | Microsoft | https://www.nuget.org/packages/Microsoft.NETFramework.ReferenceAssemblies | cần xác nhận | assembly tham chiếu cho net48 | `windows/src/QiZo.csproj` |
+| **Microsoft.Web.WebView2** (NuGet) | Microsoft | https://www.nuget.org/packages/Microsoft.Web.WebView2 | cần xác nhận | thư viện WebView2 cho WinForms | `windows/src/QZPLAY.csproj` (`dotnet restore`) |
+| **Microsoft.NETFramework.ReferenceAssemblies** (NuGet) | Microsoft | https://www.nuget.org/packages/Microsoft.NETFramework.ReferenceAssemblies | cần xác nhận | assembly tham chiếu cho net48 | `windows/src/QZPLAY.csproj` |
 | **autodlna** (DLNA, gói kèm AI BOX) | cần chủ dự án bổ sung | cần chủ dự án bổ sung | cần xác nhận | gói DLNA kèm AI BOX (vai trò cụ thể: cần xác nhận) | `setup/install.sh` cài khi loa chưa có AI BOX; [docs/15](15-sao-luu-ai-box.md) |
 | **unisound** (gói kèm AI BOX) | cần chủ dự án bổ sung | cần chủ dự án bổ sung | cần xác nhận | gói kèm AI BOX (vai trò cụ thể: cần xác nhận) | `setup/install.sh`; [docs/15](15-sao-luu-ai-box.md) |
 | **Google AI Studio / Gemini API** (tuỳ chọn) | Google | https://aistudio.google.com | điều khoản dịch vụ của Google | "Hỏi AI" (`generativelanguage.googleapis.com`) | [docs/14, mục 6](14-khoa-api.md) |
@@ -44,8 +44,8 @@ Quy ước trong các bảng:
 | Tài nguyên | Chỗ dùng trong repo | Nguồn / tác giả | Link | Giấy phép | Ghi chú |
 |---|---|---|---|---|---|
 | **Material Design Icons** (tên `mdi:...`; đường vẽ SVG nhúng) | `hub/www/icons.js` (`R1_ICON_PATHS`), `card/r1-youtube-card.js` (`mdi:...`), `speaker-page/build_and_install.py` (tải SVG) | dự án Material Design Icons (Templarian và cộng đồng Pictogrammers) | https://github.com/Templarian/MaterialDesign; gói npm `@mdi/svg` (phiên bản 7.4.47 trong script) | Pictogrammers Free License: icon Apache-2.0 (đã kiểm `@mdi/svg`); xem [CREDITS.md](../CREDITS.md) mục C | Script build tải SVG từ jsDelivr, cần Internet trên máy dựng |
-| **Hệ số Hilbert allpass** (dịch tần chống hú) | `karaoke/src/com/example/qizo/r1karaoke/VoiceChain.java` (dòng "hệ số Hilbert allpass của Olli Niemitalo") | Olli Niemitalo (ghi trong chú thích mã) | **cần chủ dự án xác nhận link** (trang http://yehar.com/blog/?p=368 mở được, chưa xác nhận là nguồn) | cần xác nhận | Nếu chép công thức hoặc hằng số nguyên văn, ghi nguồn đầy đủ trong mã |
-| **Reverb kiểu Freeverb** (4 comb + 2 allpass, rút gọn) | `karaoke/src/com/example/qizo/r1karaoke/VoiceChain.java` | Freeverb, tác giả gốc Jezar at Dreampoint | trang mô tả: https://ccrma.stanford.edu/~jos/pasp/Freeverb.html; **cần chủ dự án xác nhận** nguồn mã gốc | cần xác nhận | Chỉ là kiến trúc tham khảo; mã là bản rút gọn |
+| **Hệ số Hilbert allpass** (dịch tần chống hú) | `karaoke/src/com/example/qzplay/r1karaoke/VoiceChain.java` (dòng "hệ số Hilbert allpass của Olli Niemitalo") | Olli Niemitalo (ghi trong chú thích mã) | **cần chủ dự án xác nhận link** (trang http://yehar.com/blog/?p=368 mở được, chưa xác nhận là nguồn) | cần xác nhận | Nếu chép công thức hoặc hằng số nguyên văn, ghi nguồn đầy đủ trong mã |
+| **Reverb kiểu Freeverb** (4 comb + 2 allpass, rút gọn) | `karaoke/src/com/example/qzplay/r1karaoke/VoiceChain.java` | Freeverb, tác giả gốc Jezar at Dreampoint | trang mô tả: https://ccrma.stanford.edu/~jos/pasp/Freeverb.html; **cần chủ dự án xác nhận** nguồn mã gốc | cần xác nhận | Chỉ là kiến trúc tham khảo; mã là bản rút gọn |
 | **YouTube IFrame Player API** | `card/r1-youtube-card.js` (dòng `iframe_api`), `hub/www/card.js` | Google/YouTube | https://developers.google.com/youtube/iframe_api_reference | điều khoản YouTube API Services | Tải script từ `https://www.youtube.com/iframe_api` khi mở phát trên điện thoại/PC |
 | **Ảnh thumbnail và oEmbed YouTube** | `card/r1-youtube-card.js`, `hub/www/card.js` (`i.ytimg.com`, `youtube.com/oembed`, `youtube-nocookie.com`) | Google/YouTube | https://developers.google.com/youtube | điều khoản YouTube | Chỉ đọc ảnh và tiêu đề qua URL công khai |
 | **Gemini `generativelanguage` API** | `hub/hub.py` (hàm gọi Gemini) | Google | https://aistudio.google.com | điều khoản Google | Cần khoá của bạn ([docs/14, mục 6](14-khoa-api.md)) |
@@ -59,7 +59,7 @@ Bảng ghi nguồn đầy đủ hơn, kèm mục các lo ngại tương thích G
 - Khoá ký, mật khẩu, token, webhook id, `.env`. Xem [docs/14](14-khoa-api.md).
 - Model và trọng số giọng nói.
 - File ghi âm, log, dữ liệu gia đình, ảnh chụp màn hình có thông tin cá nhân.
-- Mã sao chép từ VBot hoặc TriTue. Chỉ có glue code của QiZo gọi tới các dịch vụ đó qua HTTP/WebSocket.
+- Mã sao chép từ VBot hoặc TriTue. Chỉ có glue code của QZPLAY gọi tới các dịch vụ đó qua HTTP/WebSocket.
 - Preset âm thanh: bản này KHÔNG chứa preset lấy từ VBot Client (đã bỏ vì kho VBot không có giấy phép). Chỉ có 2 preset tự làm "Đầm vừa", "Cân bằng".
 
 Nếu bạn muốn dùng lại các phần trên, làm theo giấy phép và hướng dẫn của từng dự án. Muốn sao lưu gói của loa **chính mình**, xem [docs/15](15-sao-luu-ai-box.md).

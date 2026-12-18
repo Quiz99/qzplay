@@ -12,9 +12,9 @@ SDK = pathlib.Path(os.environ.get("ANDROID_HOME") or pathlib.Path(os.environ["LO
 BT = SDK / "build-tools" / "34.0.0"
 JAR = SDK / "platforms" / "android-34" / "android.jar"
 USER = len(sys.argv) > 1 and sys.argv[1] == "user"
-FLAVOR = dict(package="com.example.qizo.r1user", label="QiZo Lite", apk="PlayMusicUser.apk", page_host="YOUR_USER_DOMAIN",
+FLAVOR = dict(package="com.example.qzplay.r1user", label="QZPLAY Lite", apk="PlayMusicUser.apk", page_host="YOUR_USER_DOMAIN",
               host="YOUR_SERVER_IP", port=8100, target="máy chủ") if USER else \
-         dict(package="com.example.qizo.r1playmusic", label="QiZo", apk="PlayMusicR1.apk", page_host="YOUR_LOA_DOMAIN",
+         dict(package="com.example.qzplay.r1playmusic", label="QZPLAY", apk="PlayMusicR1.apk", page_host="YOUR_LOA_DOMAIN",
               host="YOUR_SPEAKER_IP", port=8090, target="loa")
 OUT = HERE / ("build-user" if USER else "build")
 DIST = HERE / "dist"
@@ -45,12 +45,12 @@ DIST.mkdir(exist_ok=True)
 # resources + manifest
 run(tool("aapt2"), "compile", "--dir", HERE / "res", "-o", OUT / "res.zip")
 manifest = (HERE / "AndroidManifest.xml").read_text(encoding="utf-8").replace(
-    'android:label="QiZo"', f'android:label="{FLAVOR["label"]}"')
+    'android:label="QZPLAY"', f'android:label="{FLAVOR["label"]}"')
 (OUT / "AndroidManifest.xml").write_text(manifest, encoding="utf-8")
 run(tool("aapt2"), "link", "-I", JAR, "--manifest", OUT / "AndroidManifest.xml", "-o", OUT / "base.apk",
-    "--java", OUT / "gen", "--custom-package", "com.example.qizo.r1playmusic",
+    "--java", OUT / "gen", "--custom-package", "com.example.qzplay.r1playmusic",
     "--rename-manifest-package", FLAVOR["package"], OUT / "res.zip")
-(OUT / "gen" / "Flavor.java").write_text(f"""package com.example.qizo.r1playmusic;
+(OUT / "gen" / "Flavor.java").write_text(f"""package com.example.qzplay.r1playmusic;
 final class Flavor {{
     static final String PAGE_HOST = "{FLAVOR['page_host']}";
     static final String DEFAULT_HOST = "{FLAVOR['host']}";
@@ -61,8 +61,8 @@ final class Flavor {{
 """, encoding="utf-8")
 
 # the WebSocket client is shared with R1 Link
-ws = HERE.parent / "r1link-app" / "src" / "com" / "example" / "qizo" / "r1link" / "Ws.java"
-(OUT / "gen" / "Ws.java").write_text(ws.read_text(encoding="utf-8").replace("package com.example.qizo.r1link;", "package com.example.qizo.r1playmusic;"), encoding="utf-8")
+ws = HERE.parent / "r1link-app" / "src" / "com" / "example" / "qzplay" / "r1link" / "Ws.java"
+(OUT / "gen" / "Ws.java").write_text(ws.read_text(encoding="utf-8").replace("package com.example.qzplay.r1link;", "package com.example.qzplay.r1playmusic;"), encoding="utf-8")
 
 # code
 sources = [str(p) for p in (HERE / "src").rglob("*.java")] + [str(p) for p in (OUT / "gen").rglob("*.java")]

@@ -1,4 +1,4 @@
-# QiZo hub: Mosquitto (MQTT) + hub (aiohttp) + nginx (danh bạ loa cho app trong nhà).
+# QZPLAY hub: Mosquitto (MQTT) + hub (aiohttp) + nginx (danh bạ loa cho app trong nhà).
 # Chạy:  cp .env.example .env && sửa .env && docker compose up -d --build
 # Yêu cầu: Docker Engine + Compose v2. Xem docs/03-cai-hub-docker.md
 services:

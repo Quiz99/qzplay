@@ -1,4 +1,4 @@
-// Cài / gỡ QiZo trong thư mục của người dùng (không cần quyền quản trị).
+// Cài / gỡ QZPLAY trong thư mục của người dùng (không cần quyền quản trị).
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -7,13 +7,13 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace QiZo
+namespace QZPLAY
 {
     static class Setup
     {
-        const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\QiZo";
-        static string StartMenuLink => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "QiZo.lnk");
-        static string DesktopLink => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "QiZo.lnk");
+        const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\QZPLAY";
+        static string StartMenuLink => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "QZPLAY.lnk");
+        static string DesktopLink => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "QZPLAY.lnk");
 
         public static void Install(string from, bool quiet)
         {
@@ -22,20 +22,20 @@ namespace QiZo
                 Directory.CreateDirectory(Program.Dir);
                 CopyWhenFree(from, Program.Exe);   // bản cũ đang mở (lúc tự cập nhật) thì chờ nó đóng
                 ExtractLoader();
-                File.WriteAllBytes(Path.Combine(Program.Dir, "qizo.ico"), Program.Resource("qizo.ico"));
+                File.WriteAllBytes(Path.Combine(Program.Dir, "qzplay.ico"), Program.Resource("qzplay.ico"));
                 Link(StartMenuLink);
                 if (!quiet || File.Exists(DesktopLink)) Link(DesktopLink);
                 Register();
             }
             catch (Exception e)
             {
-                MessageBox.Show("Chưa cài được QiZo:\n" + e.Message + "\n\nNếu QiZo đang mở, hãy đóng rồi chạy lại file cài.",
-                    "QiZo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Chưa cài được QZPLAY:\n" + e.Message + "\n\nNếu QZPLAY đang mở, hãy đóng rồi chạy lại file cài.",
+                    "QZPLAY", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             if (!quiet)
-                MessageBox.Show($"Đã cài QiZo {Program.Version}.\nTừ giờ mở QiZo bằng icon trên màn hình hoặc trong menu Start.",
-                    "QiZo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show($"Đã cài QZPLAY {Program.Version}.\nTừ giờ mở QZPLAY bằng icon trên màn hình hoặc trong menu Start.",
+                    "QZPLAY", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Process.Start(new ProcessStartInfo(Program.Exe) { UseShellExecute = true, WorkingDirectory = Program.Dir });
         }
 
@@ -72,7 +72,7 @@ namespace QiZo
             Set("TargetPath", Program.Exe);
             Set("WorkingDirectory", Program.Dir);
             Set("IconLocation", Program.Exe + ",0");
-            Set("Description", "QiZo - nghe nhạc và điều khiển loa");
+            Set("Description", "QZPLAY - nghe nhạc và điều khiển loa");
             lt.InvokeMember("Save", System.Reflection.BindingFlags.InvokeMethod, null, link, null);
             Marshal.FinalReleaseComObject(link);
             Marshal.FinalReleaseComObject(shell);
@@ -82,7 +82,7 @@ namespace QiZo
         {
             using (var k = Registry.CurrentUser.CreateSubKey(UninstallKey))
             {
-                k.SetValue("DisplayName", "QiZo");
+                k.SetValue("DisplayName", "QZPLAY");
                 k.SetValue("DisplayVersion", Program.Version);
                 k.SetValue("Publisher", "QZAI");
                 k.SetValue("DisplayIcon", Program.Exe + ",0");
@@ -96,18 +96,18 @@ namespace QiZo
 
         public static void Uninstall()
         {
-            if (MessageBox.Show("Gỡ QiZo khỏi máy này?\n(Thông tin đăng nhập và danh sách loa lưu trên máy cũng được xoá.)",
-                    "QiZo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-            foreach (var p in Process.GetProcessesByName("QiZo"))
+            if (MessageBox.Show("Gỡ QZPLAY khỏi máy này?\n(Thông tin đăng nhập và danh sách loa lưu trên máy cũng được xoá.)",
+                    "QZPLAY", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            foreach (var p in Process.GetProcessesByName("QZPLAY"))
                 if (p.Id != Process.GetCurrentProcess().Id) { try { p.CloseMainWindow(); p.WaitForExit(5000); } catch { } }
             try { File.Delete(StartMenuLink); } catch { }
             try { File.Delete(DesktopLink); } catch { }
             try { Registry.CurrentUser.DeleteSubKeyTree(UninstallKey, false); } catch { }
-            // exe đang chạy không tự xoá được: nhờ cmd xoá thư mục sau khi QiZo thoát
+            // exe đang chạy không tự xoá được: nhờ cmd xoá thư mục sau khi QZPLAY thoát
             Process.Start(new ProcessStartInfo("cmd.exe",
                 $"/c timeout /t 3 /nobreak >nul & rmdir /s /q \"{Program.Dir}\"")
             { CreateNoWindow = true, UseShellExecute = false, WorkingDirectory = Path.GetTempPath() });
-            MessageBox.Show("Đã gỡ QiZo.", "QiZo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Đã gỡ QZPLAY.", "QZPLAY", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

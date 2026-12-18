@@ -16,7 +16,7 @@ Mọi tài liệu dùng cùng bộ ví dụ này để bạn dễ đối chiếu
 | `r1.example.com` | tên miền HTTPS của hub |
 | `r1mqtt.example.com` | tên miền WebSocket MQTT cho loa (cổng 9002) |
 | `r1loa.example.com` | tên miền trang 8090 của loa (tuỳ chọn) |
-| `r1user.example.com` | tên miền bản QiZo Lite (tuỳ chọn) |
+| `r1user.example.com` | tên miền bản QZPLAY Lite (tuỳ chọn) |
 | `192.168.1.50` | IP LAN máy chủ hub |
 | `192.168.1.60` | IP LAN loa |
 | `myuser` | tài khoản Linux/SSH trên máy chủ |
@@ -28,12 +28,12 @@ Mọi tài liệu dùng cùng bộ ví dụ này để bạn dễ đối chiếu
 |---|---|---|---|
 | `YOUR_DOMAIN` | Tên miền HTTPS của hub | `r1.example.com` | `hub/hub.py` (`ORIGIN`, mặc định `PUBLIC_ORIGIN`), `card/r1-youtube-card.js` (`R1_HUB`), `android/src/.../Installer.java` (`HUB`), `android/src/.../MainActivity.java` (`REMOTE_HOST`), `r1link-app/.../Ota.java` (`BASE`), `r1link-app/.../Player.java`, `windows/src/Program.cs` (`Home`, `UpdateInfo`), `speaker-page/app.js`, `hub/www/*` |
 | `YOUR_LOA_DOMAIN` | Tên miền trang 8090 của loa | `r1loa.example.com` (hoặc bỏ) | `android/build_apk.py` (`FLAVOR`), `android/.../MainActivity.java`, `windows/src/MainForm.cs` (`PageHost`) |
-| `YOUR_USER_DOMAIN` | Tên miền bản người dùng (QiZo Lite) | `r1user.example.com` | `android/build_apk.py` (cờ `user`) |
+| `YOUR_USER_DOMAIN` | Tên miền bản người dùng (QZPLAY Lite) | `r1user.example.com` | `android/build_apk.py` (cờ `user`) |
 | `YOUR_MQTT_DOMAIN` | WebSocket MQTT từ xa | `r1mqtt.example.com` | `r1link-app/.../LinkService.java` (`DEFAULT_REMOTE`, dạng `wss://r1mqtt.example.com/`), `deploy/Caddyfile.example` |
 | `YOUR_SERVER_IP` | IP LAN máy chủ hub | `192.168.1.50` | `hub/hub.py` (`LAN_MQTT`, `LAN_SETUP`, `LAN_BASE`), `setup/install.sh` (`HUB`), `setup/CAI-LOA-MOI.bat`, `r1link-app/.../Player.java`, `android/build_apk.py`, `android/.../MainActivity.java` (`HUB`), `karaoke/build_lib.sh`, `speaker-page/app.js` (`HUB_LIST`), `speaker-page/yt.sh` (HA), `windows/src/Scanner.cs` (`HubList`), `hub/scripts/test_hub.py` |
 | `YOUR_SPEAKER_IP` | IP LAN của loa | `192.168.1.60` | `speaker-page/build_and_install.py` (`SPEAKER_IP` đọc từ biến môi trường `SPEAKER_IP`), `speaker-page/day_app.py`, `karaoke/.../MicActivity.java` (ô IP mặc định), `hub/www/cai.html` (ví dụ) |
 | `YOUR_SPEAKER_ID` | Id loa có webhook HA: `r1_` + 12 ký tự hex MAC | `r1_xxxxxxxxxxxx` | `hub/hub.py` (`HA_WEBHOOK_SPEAKER`, cũng đặt được trong `.env`) |
-| `YOUR_SSH_USER` | Tài khoản SSH trên máy chủ | `myuser` | `karaoke/build_lib.sh` (`QIZO_SSH`), `setup/build_setup.py` (`QIZO_SSH`) |
+| `YOUR_SSH_USER` | Tài khoản SSH trên máy chủ | `myuser` | `karaoke/build_lib.sh` (`QZPLAY_SSH`), `setup/build_setup.py` (`QZPLAY_SSH`) |
 | `YOUR_HA_USER` | Tài khoản MQTT của Home Assistant | `myuser` | `mosquitto/config/acl.example` (xoá khối nếu không dùng HA) |
 | `YOUR_TRITUE_HOST` | Máy phát TriTue | `192.168.1.50:8099` | `.env.example` (`TRITUE_URL`) |
 | `YOUR_WYOMING_HOST` | Máy chủ giọng đọc Wyoming (tuỳ chọn) | `192.168.1.50` | `.env.example` (chú thích `TTS_HOST`) |
@@ -55,22 +55,22 @@ Lưu ý: `YOUR_SERVER_IP` ở `hub/www/cai.html` và `speaker-page/app.js` nằm
 | `TRITUE_URL`, `TRITUE_TOKEN` | hub | `http://192.168.1.50:8099`, token | máy phát YouTube bên thứ ba |
 | `TTS_HOST`, `TTS_PORT`, `TTS_VOICE` | hub | `192.168.1.50`, `10300`, tên giọng | Wyoming, tuỳ chọn |
 | `DATA`, `OUT`, `WWW`, `SETUP`, `BIND`, `PORT` | hub | mặc định trong `docker-compose.yml` | đường dẫn và cổng trong container |
-| `QIZO_DIR` | `hub/scripts/r1-provision.sh` | `/opt/qizo` | thư mục chứa `docker-compose.yml` |
-| `QIZO_SSH` | `setup/build_setup.py`, `karaoke/build_lib.sh` | `myuser@192.168.1.50` | khoá SSH, không mật khẩu |
-| `QIZO_SETUP_DIR` | `setup/build_setup.py` | `/opt/qizo/hub/data/setup` | thư mục setup trên máy chủ |
+| `QZPLAY_DIR` | `hub/scripts/r1-provision.sh` | `/opt/qzplay` | thư mục chứa `docker-compose.yml` |
+| `QZPLAY_SSH` | `setup/build_setup.py`, `karaoke/build_lib.sh` | `myuser@192.168.1.50` | khoá SSH, không mật khẩu |
+| `QZPLAY_SETUP_DIR` | `setup/build_setup.py` | `/opt/qzplay/hub/data/setup` | thư mục setup trên máy chủ |
 | `SPEAKER_IP` | `speaker-page/build_and_install.py` | `192.168.1.60` | IP loa |
-| `QIZO_SSH_HOST`, `QIZO_WEBHOOK_FILE` | `speaker-page/build_and_install.py` | `myuser@192.168.1.50` | đọc id webhook qua SSH (tuỳ chọn) |
+| `QZPLAY_SSH_HOST`, `QZPLAY_WEBHOOK_FILE` | `speaker-page/build_and_install.py` | `myuser@192.168.1.50` | đọc id webhook qua SSH (tuỳ chọn) |
 | `HA_WEBHOOK` | `speaker-page/build_and_install.py` | `r1-playmusic-0123456789abcdef` | id webhook trực tiếp |
 | `NDK_ROOT` | `karaoke/build_lib.sh` | `/opt/android-ndk-r27c` | NDK r27c |
 | `ANDROID_HOME` | các `build_apk.py` | `$HOME/Android/Sdk` | SDK Android |
-| `QIZO_SECRET_PATTERNS` | `scripts/kiem-tra-bi-mat.sh` | `/duong/dan/mau-rieng` | file mẫu riêng ngoài repo |
+| `QZPLAY_SECRET_PATTERNS` | `scripts/kiem-tra-bi-mat.sh` | `/duong/dan/mau-rieng` | file mẫu riêng ngoài repo |
 
 Chi tiết khoá và mật khẩu: [docs/14](14-khoa-api.md).
 
 ## Đổi mã định danh (tuỳ chọn)
 
-- **Package Android** `com.example.qizo.*` (và `com.example.qizo.r1karaoke`, `com.example.qizo.r1link`, `com.example.qizo.r1playmusic`, `com.example.qizo.r1user`): xem [docs/05](05-app-android.md), mục đổi package.
-- **Tên công ty/tác giả** `QZAI` trong `windows/src/QiZo.csproj`, `app.manifest` và `Setup.cs`.
+- **Package Android** `com.example.qzplay.*` (và `com.example.qzplay.r1karaoke`, `com.example.qzplay.r1link`, `com.example.qzplay.r1playmusic`, `com.example.qzplay.r1user`): xem [docs/05](05-app-android.md), mục đổi package.
+- **Tên công ty/tác giả** `QZAI` trong `windows/src/QZPLAY.csproj`, `app.manifest` và `Setup.cs`.
 - **Tên thực thể** VBot trong thẻ (`R1_PRE`, `R1_SUF` trong `card/r1-youtube-card.js`).
 
 ## Kiểm tra còn sót

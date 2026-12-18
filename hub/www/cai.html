@@ -107,7 +107,7 @@ progress { width:100%; height:6px; accent-color:#cc0000; }
   const look = async (ip, ms) => {
     const sh = await connect(ip, ms);
     try {
-      const r = await sh.run("pm path info.dourok.voicebot; cat /sys/class/net/wlan0/address; pm path com.example.qizo.r1link; true", 8000);
+      const r = await sh.run("pm path info.dourok.voicebot; cat /sys/class/net/wlan0/address; pm path com.example.qzplay.r1link; true", 8000);
       const mac = /([0-9a-f]{2}:){5}[0-9a-f]{2}/i.exec(r);
       if (!mac) throw new Error("Không đọc được địa chỉ MAC của loa: " + r.slice(0, 120));
       if (!r.includes("voicebot")) throw new Error("Loa này chưa thấy AI BOX: " + r.slice(0, 120));

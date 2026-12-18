@@ -28,10 +28,10 @@ docker --version && docker compose version
 ## Bước 1: Lấy mã nguồn
 
 ```sh
-sudo mkdir -p /opt/qizo
-sudo chown myuser:myuser /opt/qizo
-git clone <địa-chỉ-repo-của-bạn> /opt/qizo
-cd /opt/qizo
+sudo mkdir -p /opt/qzplay
+sudo chown myuser:myuser /opt/qzplay
+git clone <địa-chỉ-repo-của-bạn> /opt/qzplay
+cd /opt/qzplay
 ```
 
 Thay `<địa-chỉ-repo-của-bạn>` bằng đường dẫn repo của bạn (ví dụ repo riêng trên máy chủ Git của bạn, hoặc thư mục bạn copy vào).
@@ -39,7 +39,7 @@ Thay `<địa-chỉ-repo-của-bạn>` bằng đường dẫn repo của bạn (
 **Kiểm tra bước này đã đúng:**
 
 ```sh
-ls /opt/qizo/docker-compose.yml /opt/qizo/.env.example
+ls /opt/qzplay/docker-compose.yml /opt/qzplay/.env.example
 ```
 
 Mong đợi: hai đường dẫn được in ra, không báo `No such file`.
@@ -47,7 +47,7 @@ Mong đợi: hai đường dẫn được in ra, không báo `No such file`.
 ## Bước 2: Tạo file `.env`
 
 ```sh
-cd /opt/qizo
+cd /opt/qzplay
 cp .env.example .env
 nano .env            # hoặc trình soạn thảo bất kỳ
 ```
@@ -164,7 +164,7 @@ Mong đợi: dòng đầu `200` hoặc `3xx`; dòng sau là JSON (có thể là 
 
 Hub ghi yêu cầu tài khoản MQTT cho loa vào `hub/data/provision/*.line`. Một tiến trình trên **máy chủ** (không nằm trong container) phải chuyển các dòng đó vào `mosquitto/config/passwd` và báo Mosquitto tải lại. Script `hub/scripts/r1-provision.sh` làm việc đó.
 
-Cài như dịch vụ systemd. Các file mẫu dùng đường dẫn `/opt/qizo`; nếu bạn để repo ở nơi khác, sửa dòng `Environment=QIZO_DIR=...` và `ExecStart=...` trong file `.service`:
+Cài như dịch vụ systemd. Các file mẫu dùng đường dẫn `/opt/qzplay`; nếu bạn để repo ở nơi khác, sửa dòng `Environment=QZPLAY_DIR=...` và `ExecStart=...` trong file `.service`:
 
 ```sh
 sudo cp hub/scripts/systemd/r1-provision.path hub/scripts/systemd/r1-provision.service /etc/systemd/system/
@@ -233,7 +233,7 @@ Mong đợi: `401` (cần đăng nhập). Nếu ra `404`, `ADMIN_PASS` đang tr�
 ## Cập nhật hub
 
 ```sh
-cd /opt/qizo
+cd /opt/qzplay
 git pull
 docker compose up -d --build hub
 ```
@@ -246,4 +246,4 @@ Sao lưu các thư mục và file: `hub/data/` (trạng thái, danh sách máy �
 
 Lưu bản sao **ngoài** repo, mã hoá nếu có thể, vì `.env` và `passwd` chứa mật khẩu.
 
-**Kiểm tra bước này đã đúng:** `tar -tzf sao-luu-qizo.tar.gz | grep -E 'hub/data/hub.json|\.env'` liệt kê đủ hai file (sau khi bạn tạo bản sao bằng `tar -czf sao-luu-qizo.tar.gz hub/data mosquitto/config .env`).
+**Kiểm tra bước này đã đúng:** `tar -tzf sao-luu-qzplay.tar.gz | grep -E 'hub/data/hub.json|\.env'` liệt kê đủ hai file (sau khi bạn tạo bản sao bằng `tar -czf sao-luu-qzplay.tar.gz hub/data mosquitto/config .env`).

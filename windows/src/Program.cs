@@ -1,8 +1,8 @@
-// QiZo cho Windows. Một file exe làm cả hai việc:
-//   - chạy từ chỗ khác (vừa tải về): tự cài vào %LOCALAPPDATA%\Programs\QiZo, tạo icon desktop + menu Start,
+// QZPLAY cho Windows. Một file exe làm cả hai việc:
+//   - chạy từ chỗ khác (vừa tải về): tự cài vào %LOCALAPPDATA%\Programs\QZPLAY, tạo icon desktop + menu Start,
 //     đăng ký mục gỡ cài trong Windows, rồi mở app. Không cần quyền quản trị.
-//   - chạy từ thư mục đã cài: mở cửa sổ QiZo (WebView2, nhân Edge) với trang https://YOUR_DOMAIN/app/
-//   - "QiZo.exe --uninstall": gỡ (Windows gọi lệnh này từ Cài đặt > Ứng dụng).
+//   - chạy từ thư mục đã cài: mở cửa sổ QZPLAY (WebView2, nhân Edge) với trang https://YOUR_DOMAIN/app/
+//   - "QZPLAY.exe --uninstall": gỡ (Windows gọi lệnh này từ Cài đặt > Ứng dụng).
 // Các dll WebView2 được nhúng trong exe: bản .NET được nạp từ bộ nhớ, WebView2Loader.dll bung ra thư mục cài.
 using System;
 using System.IO;
@@ -10,7 +10,7 @@ using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 
-namespace QiZo
+namespace QZPLAY
 {
     static class Program
     {
@@ -19,8 +19,8 @@ namespace QiZo
         public const string UpdateInfo = "https://YOUR_DOMAIN/app/win-version.json";
 
         public static string Dir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "QiZo");
-        public static string Exe => Path.Combine(Dir, "QiZo.exe");
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "QZPLAY");
+        public static string Exe => Path.Combine(Dir, "QZPLAY.exe");
 
         [STAThread]
         static void Main(string[] args)

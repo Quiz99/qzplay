@@ -1,8 +1,8 @@
 #!/bin/sh
 # Ghi tài khoản loa mới (do R1 Hub tạo, chỉ chứa hash PBKDF2) vào mosquitto, rồi HUP. Chạy bởi r1-provision.path.
 set -eu
-P="${QIZO_DIR:?đặt QIZO_DIR = thư mục docker-compose của QiZo}/hub/data/provision"
-M="${QIZO_DIR:?}/mosquitto/config"
+P="${QZPLAY_DIR:?đặt QZPLAY_DIR = thư mục docker-compose của QZPLAY}/hub/data/provision"
+M="${QZPLAY_DIR:?}/mosquitto/config"
 changed=
 for f in "$P"/*.line; do
   [ -e "$f" ] || continue

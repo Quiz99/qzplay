@@ -3,7 +3,7 @@
 Trang này hướng dẫn bạn **tự lấy bản sao** của AI BOX đang chạy trên loa Phicomm R1 **của chính mình**, để cài lại khi loa bị lỗi hoặc khi reset.
 
 > **Quan trọng:**
-> - Repo QiZo **không kèm** file APK nào của AI BOX hay các gói khác. Đừng xin, đừng gửi APK qua chat hay diễn đàn.
+> - Repo QZPLAY **không kèm** file APK nào của AI BOX hay các gói khác. Đừng xin, đừng gửi APK qua chat hay diễn đàn.
 > - Bản sao chỉ dùng cho **loa của chính bạn**. Đây là phần mềm của bên khác; đừng đăng lại công khai.
 > - Người chưa có AI BOX: tìm ở nguồn chính thức của cộng đồng hoặc nhà phát triển. Repo không ghi link không kiểm chứng (xem [docs/12](12-ben-thu-ba.md)).
 
@@ -17,7 +17,7 @@ Trang này hướng dẫn bạn **tự lấy bản sao** của AI BOX đang ch�
 | `aibox-backup.apk` | tên file bản sao của bạn | tự đặt |
 | `myuser` | tên người dùng máy tính (chỉ để ghi chú) | không cần |
 
-## Phần nào của QiZo cần AI BOX?
+## Phần nào của QZPLAY cần AI BOX?
 
 | Cần AI BOX | Không cần AI BOX |
 |---|---|
@@ -130,7 +130,7 @@ Mong đợi: hai dòng có `versionName=` và `versionCode=`. Ghi vào `SHA256.t
 
 ### Bước 7: Cất giữ bản sao
 
-- Để bản sao **ngoài** thư mục repo QiZo, ví dụ `D:\Sao-luu-loa\` (Windows) hoặc `~/sao-luu-loa/` (Linux).
+- Để bản sao **ngoài** thư mục repo QZPLAY, ví dụ `D:\Sao-luu-loa\` (Windows) hoặc `~/sao-luu-loa/` (Linux).
 - Không đưa vào git, không chia sẻ, không tải lên dịch vụ đám mây công khai.
 
 ### Bước 8: Khôi phục (cài lại bản sao)
@@ -187,6 +187,6 @@ Trang Play Media trên loa (cổng 8090) chỉ phục vụ thư mục `/sdcard/p
 
 ## Tham khảo
 
-- [docs/04-cai-loa.md](04-cai-loa.md): cài QiZo lên loa.
+- [docs/04-cai-loa.md](04-cai-loa.md): cài QZPLAY lên loa.
 - [docs/12-ben-thu-ba.md](12-ben-thu-ba.md): danh sách bên thứ ba.
 - [docs/14-khoa-api.md](14-khoa-api.md): khoá và bí mật.

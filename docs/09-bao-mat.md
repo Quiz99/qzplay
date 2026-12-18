@@ -50,7 +50,7 @@ sh scripts/kiem-tra-bi-mat.sh
 Có thể đặt file mẫu ngoài repo:
 
 ```sh
-QIZO_SECRET_PATTERNS=/duong/dan/ngoai/repo/mau-cua-toi sh scripts/kiem-tra-bi-mat.sh
+QZPLAY_SECRET_PATTERNS=/duong/dan/ngoai/repo/mau-cua-toi sh scripts/kiem-tra-bi-mat.sh
 ```
 
 Lưu ý: khi có mục khớp, script in **cả dòng khớp** để bạn sửa, và dòng đó có thể chứa thông tin riêng. Đừng dán kết quả quét lên diễn đàn hay issue công khai.

@@ -1,14 +1,14 @@
-package com.example.qizo.r1karaoke;
+package com.example.qzplay.r1karaoke;
 
 import org.json.JSONObject;
 
 /** Bật/tắt chế độ hát trên loa qua cổng lệnh của AI BOX (ws 8080). Khởi động lại loa cũng tự về như cũ. */
 final class Mode {
     static final String ON = "if [ \"$(getprop audio_hal.period_size)\" = 256 ]; then echo san-sang; else setprop audio_hal.period_size 256; (sleep 1; setprop ctl.restart media) </dev/null >/dev/null 2>&1 & echo khoi-dong-lai; fi";
-    static final String START = "am startservice -n com.example.qizo.r1karaoke/.SpeakerService";
+    static final String START = "am startservice -n com.example.qzplay.r1karaoke/.SpeakerService";
     // Tắt: chỉ dừng phần nhận giọng. KHÔNG khởi động lại âm thanh để trả về gốc (18/12/2026 lần đó làm loa mất cổng 8080 tới khi rút điện);
     // chế độ hát tự hết ở lần khởi động lại loa sau.
-    static final String OFF = "am force-stop com.example.qizo.r1karaoke; echo xong";
+    static final String OFF = "am force-stop com.example.qzplay.r1karaoke; echo xong";
     // trang nhạc 8090 tắt theo khi âm thanh khởi động lại: bật lại
     static final String PAGE = "/system/bin/busybox pidof httpd >/dev/null || /system/bin/busybox httpd -p 8090 -h /sdcard/playmusic/www -c /sdcard/playmusic/httpd.conf; echo xong";
 

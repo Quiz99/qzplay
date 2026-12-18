@@ -7,7 +7,7 @@ Chế độ karaoke đưa **mic điện thoại** sang **loa** qua mạng LAN, l
 | Giá trị mẫu | Bạn thay bằng | Thay ở đâu | Lấy ở đâu |
 |---|---|---|---|
 | `192.168.1.60` | IP LAN của loa | `karaoke/src/.../MicActivity.java` (giá trị mặc định ô IP, thay `YOUR_SPEAKER_IP`); dòng lệnh `adb connect`, `do_mang.py` | [docs/02](02-yeu-cau.md) |
-| `myuser@192.168.1.50` | tài khoản SSH và IP máy chủ dùng để biên dịch `libfast.so` (tuỳ chọn) | biến môi trường `QIZO_SSH` (thay `YOUR_SSH_USER@YOUR_SERVER_IP` trong `build_lib.sh`) | `whoami` trên máy chủ |
+| `myuser@192.168.1.50` | tài khoản SSH và IP máy chủ dùng để biên dịch `libfast.so` (tuỳ chọn) | biến môi trường `QZPLAY_SSH` (thay `YOUR_SSH_USER@YOUR_SERVER_IP` trong `build_lib.sh`) | `whoami` trên máy chủ |
 | `/opt/android-ndk-r27c` | thư mục cài Android NDK r27c | biến môi trường `NDK_ROOT` | tải từ trang Android NDK chính thức |
 
 ## Cách hoạt động (tóm tắt)
@@ -43,11 +43,11 @@ sh build_lib.sh              # biên dịch jni/fast.c -> lib/armeabi-v7a/libfas
 python build_apk.py loa      # -> dist/R1Karaoke-loa.apk (cài trên loa, có kèm libfast.so)
 ```
 
-`build_lib.sh` đọc `NDK_ROOT` (thư mục cài NDK r27c). Nếu biên dịch trên máy khác, đặt `QIZO_SSH=myuser@192.168.1.50` để script `ssh`/`scp` mã nguồn sang máy đó, biên dịch và kéo `.so` về. Thư viện `.so` không có trong repo; bạn tự build.
+`build_lib.sh` đọc `NDK_ROOT` (thư mục cài NDK r27c). Nếu biên dịch trên máy khác, đặt `QZPLAY_SSH=myuser@192.168.1.50` để script `ssh`/`scp` mã nguồn sang máy đó, biên dịch và kéo `.so` về. Thư viện `.so` không có trong repo; bạn tự build.
 
 ```sh
 export NDK_ROOT=/opt/android-ndk-r27c
-export QIZO_SSH=myuser@192.168.1.50
+export QZPLAY_SSH=myuser@192.168.1.50
 sh build_lib.sh
 ```
 
@@ -67,15 +67,15 @@ Bản loa dùng thư viện 32 bit (`armeabi-v7a`), nên **không cài bản loa
 adb install -r karaoke/dist/R1Karaoke.apk                 # điện thoại
 adb connect 192.168.1.60:5555
 adb install -r karaoke/dist/R1Karaoke-loa.apk             # loa
-adb shell am startservice -n com.example.qizo.r1karaoke/.SpeakerService
+adb shell am startservice -n com.example.qzplay.r1karaoke/.SpeakerService
 ```
 
 **Kiểm tra bước này đã đúng:**
 - Mỗi lệnh `adb install` in `Success`.
-- `adb shell pm path com.example.qizo.r1karaoke` trả về một dòng `package:` trên loa.
+- `adb shell pm path com.example.qzplay.r1karaoke` trả về một dòng `package:` trên loa.
 - Lệnh `am startservice` không báo lỗi `Error`.
 
-Gỡ trên loa: `adb shell pm uninstall com.example.qizo.r1karaoke`.
+Gỡ trên loa: `adb shell pm uninstall com.example.qzplay.r1karaoke`.
 
 ## Đo độ trễ (tuỳ chọn)
 

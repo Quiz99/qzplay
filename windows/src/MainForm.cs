@@ -1,5 +1,5 @@
-// Cửa sổ QiZo (WebView2, hồ sơ riêng nên giữ đăng nhập), giống app Android:
-//   - mạng nhà: trang QiZo của loa (cổng 8090) mở dưới tên http://YOUR_LOA_DOMAIN/ — app chuyển yêu cầu sang loa
+// Cửa sổ QZPLAY (WebView2, hồ sơ riêng nên giữ đăng nhập), giống app Android:
+//   - mạng nhà: trang QZPLAY của loa (cổng 8090) mở dưới tên http://YOUR_LOA_DOMAIN/ — app chuyển yêu cầu sang loa
 //     (YouTube không cho nhúng khi trang mở bằng địa chỉ IP);
 //   - không thấy loa: quét cả dải mạng (Scanner), chọn loa, nhập IP, hoặc sang điều khiển từ xa;
 //   - từ xa: https://YOUR_DOMAIN/app/
@@ -19,12 +19,12 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-namespace QiZo
+namespace QZPLAY
 {
     sealed class MainForm : Form
     {
         const string PageHost = "YOUR_LOA_DOMAIN";   // trang của loa (app chuyển sang http://<loa>:8090)
-        const string LocalHost = "qizo.local";               // trang quét/chọn loa của app
+        const string LocalHost = "qzplay.local";               // trang quét/chọn loa của app
         readonly WebView2 web = new WebView2 { Dock = DockStyle.Fill, DefaultBackgroundColor = Color.FromArgb(15, 15, 15) };
         CoreWebView2Environment env;
         string bridgeId;
@@ -39,12 +39,12 @@ namespace QiZo
 
         public MainForm()
         {
-            Text = "QiZo";
+            Text = "QZPLAY";
             BackColor = Color.FromArgb(15, 15, 15);
             MinimumSize = new Size(380, 520);
             Size = new Size(1280, 820);
             StartPosition = FormStartPosition.CenterScreen;
-            using (var s = new MemoryStream(Program.Resource("qizo.ico"))) Icon = new Icon(s);
+            using (var s = new MemoryStream(Program.Resource("qzplay.ico"))) Icon = new Icon(s);
             RestoreBounds_();
             Controls.Add(web);
             ServicePointManager.DefaultConnectionLimit = 16;
@@ -85,17 +85,17 @@ namespace QiZo
             }
             catch (WebView2RuntimeNotFoundException)
             {
-                if (MessageBox.Show("Máy chưa có Microsoft Edge WebView2 (QiZo cần nó để hiển thị).\nMở trang tải của Microsoft?",
-                        "QiZo", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                if (MessageBox.Show("Máy chưa có Microsoft Edge WebView2 (QZPLAY cần nó để hiển thị).\nMở trang tải của Microsoft?",
+                        "QZPLAY", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                     Open("https://go.microsoft.com/fwlink/p/?LinkId=2124703");
                 Close();
                 return;
             }
             var core = web.CoreWebView2;
-            core.Settings.UserAgent += " QiZoWindows/" + Program.Version;
+            core.Settings.UserAgent += " QZPLAYWindows/" + Program.Version;
             core.Settings.IsStatusBarEnabled = false;
             core.Settings.AreDevToolsEnabled = false;
-            core.DocumentTitleChanged += (s, e) => Text = string.IsNullOrWhiteSpace(core.DocumentTitle) ? "QiZo" : core.DocumentTitle;
+            core.DocumentTitleChanged += (s, e) => Text = string.IsNullOrWhiteSpace(core.DocumentTitle) ? "QZPLAY" : core.DocumentTitle;
             core.NewWindowRequested += (s, e) => { e.Handled = true; Open(e.Uri); };
             core.ContainsFullScreenElementChanged += (s, e) => FullScreen(core.ContainsFullScreenElement);
             core.AddWebResourceRequestedFilter("http://" + PageHost + "/*", CoreWebView2WebResourceContext.All);
@@ -146,7 +146,7 @@ namespace QiZo
                 var keep = known.Where(k => k.Ip == saved && !found.Any(f => f.Ip == saved)).ToList();
                 known = found.Concat(keep).ToList();
                 await Bridge();
-                await web.CoreWebView2.ExecuteScriptAsync("window.__qizoList = " + ListJson() + ";");
+                await web.CoreWebView2.ExecuteScriptAsync("window.__qzplayList = " + ListJson() + ";");
             }
             catch { }
         }
@@ -176,7 +176,7 @@ namespace QiZo
   const post = (m) => window.chrome.webview.postMessage(m);
   const LIST = " + list + @";
   window.R1App = {
-    speakers: () => JSON.stringify({ speakers: window.__qizoList || LIST }),
+    speakers: () => JSON.stringify({ speakers: window.__qzplayList || LIST }),
     useSpeaker: (ip, id) => post({ cmd: 'use', ip: String(ip), id: String(id || '') }),
     askSpeaker: () => post({ cmd: 'ask' }),
     scan: () => post({ cmd: 'scan' }),
@@ -239,7 +239,7 @@ namespace QiZo
                 if (r == DialogResult.Retry) { _ = Home(true); return; }
                 if (r != DialogResult.OK) return;
                 string ip = box.Text.Trim();
-                if (!IPV4.IsMatch(ip)) { MessageBox.Show(this, "\"" + ip + "\" không phải địa chỉ IP (ví dụ YOUR_SPEAKER_IP).", "QiZo"); return; }
+                if (!IPV4.IsMatch(ip)) { MessageBox.Show(this, "\"" + ip + "\" không phải địa chỉ IP (ví dụ YOUR_SPEAKER_IP).", "QZPLAY"); return; }
                 Set("speaker_id", "");
                 OpenSpeaker(ip);
             }
@@ -273,7 +273,7 @@ namespace QiZo
         string LocalPage(string path)
         {
             var sb = new StringBuilder();
-            sb.Append(@"<!doctype html><html lang=vi><meta charset=utf-8><title>QiZo</title><style>
+            sb.Append(@"<!doctype html><html lang=vi><meta charset=utf-8><title>QZPLAY</title><style>
 body{margin:0;background:#0f0f0f;color:#eee;font:15px/1.5 'Segoe UI',Roboto,Arial,sans-serif}
 .box{max-width:460px;margin:48px auto;padding:0 20px} h2{font-weight:600;margin:0 0 6px}
 .note{color:#aaa;margin:0 0 18px} .bar{height:6px;background:#2a2a2a;border-radius:3px;overflow:hidden;margin:14px 0}
@@ -291,12 +291,12 @@ document.getElementById('n').textContent='Đã quét '+d+'/'+t+' địa chỉ, t
             {
                 var withPage = known.Where(s => s.Page).ToList();
                 var bare = known.Where(s => !s.Page).ToList();
-                sb.Append(withPage.Count > 0 ? "<h2>Chọn loa</h2><p class=note>Thấy " + withPage.Count + " loa có QiZo trong mạng này.</p>"
-                                             : "<h2>Không thấy loa có QiZo</h2><p class=note>Máy tính và loa phải cùng mạng. Loa mới cần cài QiZo bằng app Android trước.</p>");
+                sb.Append(withPage.Count > 0 ? "<h2>Chọn loa</h2><p class=note>Thấy " + withPage.Count + " loa có QZPLAY trong mạng này.</p>"
+                                             : "<h2>Không thấy loa có QZPLAY</h2><p class=note>Máy tính và loa phải cùng mạng. Loa mới cần cài QZPLAY bằng app Android trước.</p>");
                 foreach (var s in withPage)
                     sb.Append($"<button class=sp onclick=\"R1App.useSpeaker('{s.Ip}','{Js(s.Id)}')\">{WebUtility.HtmlEncode(s.Name)}<small>{s.Ip}</small></button>");
                 foreach (var s in bare)
-                    sb.Append($"<button class='sp off' disabled>{WebUtility.HtmlEncode(s.Name)}<small>{s.Ip} · có AI BOX, chưa cài QiZo</small></button>");
+                    sb.Append($"<button class='sp off' disabled>{WebUtility.HtmlEncode(s.Name)}<small>{s.Ip} · có AI BOX, chưa cài QZPLAY</small></button>");
                 sb.Append("<button class=main onclick=\"R1App.scan()\">Quét lại</button><button onclick=\"R1App.askSpeaker()\">Nhập IP loa</button>"
                         + "<button onclick=\"R1App.remote()\">Điều khiển từ xa</button>");
             }
@@ -363,7 +363,7 @@ document.getElementById('n').textContent='Đã quét '+d+'/'+t+' địa chỉ, t
                 Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
         }
 
-        // tự cập nhật: win-version.json = {"version":"1.0.2","url":"https://.../QiZo-Setup.exe"}
+        // tự cập nhật: win-version.json = {"version":"1.0.2","url":"https://.../QZPLAY-Setup.exe"}
         async Task CheckUpdate(bool asked)
         {
             try
@@ -374,17 +374,17 @@ document.getElementById('n').textContent='Đã quét '+d+'/'+t+' địa chỉ, t
                 string url = Regex.Match(json, "\"url\"\\s*:\\s*\"(https://[^\"]+)\"").Groups[1].Value;
                 if (ver.Length == 0 || url.Length == 0 || new Version(ver) <= new Version(Program.Version))
                 {
-                    if (asked) MessageBox.Show(this, $"QiZo {Program.Version} là bản mới nhất.", "QiZo");
+                    if (asked) MessageBox.Show(this, $"QZPLAY {Program.Version} là bản mới nhất.", "QZPLAY");
                     return;
                 }
-                if (MessageBox.Show(this, $"Có QiZo bản mới {ver} (đang dùng {Program.Version}). Cập nhật ngay?", "QiZo",
+                if (MessageBox.Show(this, $"Có QZPLAY bản mới {ver} (đang dùng {Program.Version}). Cập nhật ngay?", "QZPLAY",
                         MessageBoxButtons.YesNo, MessageBoxIcon.Information) != DialogResult.Yes) return;
-                string file = Path.Combine(Path.GetTempPath(), "QiZo-Setup-" + ver + ".exe");
+                string file = Path.Combine(Path.GetTempPath(), "QZPLAY-Setup-" + ver + ".exe");
                 using (var c = new WebClient()) await c.DownloadFileTaskAsync(url, file);
                 Process.Start(new ProcessStartInfo(file, "--update") { UseShellExecute = true });
                 Close();   // bản cài mới chờ cửa sổ này đóng rồi chép đè
             }
-            catch { if (asked) MessageBox.Show(this, "Chưa kiểm tra được bản mới (không có mạng?).", "QiZo"); }
+            catch { if (asked) MessageBox.Show(this, "Chưa kiểm tra được bản mới (không có mạng?).", "QZPLAY"); }
         }
 
         void RestoreBounds_()

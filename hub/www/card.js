@@ -372,7 +372,7 @@ const r1Nav = (view, icon, label) => `<button data-view="${view}">${r1Icon(icon)
 const R1_HTML = `
 <ha-card>
   <header class="top">
-    <div class="row"><button class="menu" id="menu" aria-expanded="false" aria-label="Menu">${r1Icon("mdi:menu")}</button><button class="brand row" id="brand" aria-label="Trang chủ"><img class="brandlogo" src="${R1_LOGO}" alt=""><span>QiZo</span></button></div>
+    <div class="row"><button class="menu" id="menu" aria-expanded="false" aria-label="Menu">${r1Icon("mdi:menu")}</button><button class="brand row" id="brand" aria-label="Trang chủ"><img class="brandlogo" src="${R1_LOGO}" alt=""><span>QZPLAY</span></button></div>
     <div class="searchbar">
       <form id="form"><input id="query" type="search" maxlength="150" enterkeyhint="search" placeholder="Tìm kiếm" aria-label="Tìm kiếm"><button id="search" type="submit" aria-label="Tìm">${r1Icon("mdi:magnify")}</button></form>
       <button class="round" data-press="wakeup" aria-label="Gọi trợ lý trên loa" title="Gọi trợ lý trên loa">${r1Icon("mdi:microphone")}</button>
@@ -594,8 +594,8 @@ const R1_AIBOX_PLAY_ERRORS = [
 //   state()            { state: PLAYING | PAUSED_PLAYBACK | STOPPED | NO_MEDIA_PRESENT | TRANSITIONING, position, duration }
 //   ownQueue           true when the server moves to the next song itself; otherwise the bridge does it while the page is open
 const R1_DLNA_STATES = { playing: "PLAYING", paused: "PAUSED_PLAYBACK", buffering: "TRANSITIONING" };
-// "phát trên máy này": máy tính (app QiZo Windows, trình duyệt máy tính) hay điện thoại
-const R1_HERE = /QiZoWindows|Windows NT|X11|CrOS/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1))
+// "phát trên máy này": máy tính (app QZPLAY Windows, trình duyệt máy tính) hay điện thoại
+const R1_HERE = /QZPLAYWindows|Windows NT|X11|CrOS/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1))
   ? ["mdi:monitor", "Máy tính"] : ["mdi:cellphone", "Điện thoại"];
 const r1YoutubeId = (url) => (/(?:[?&]v=|youtu\.be\/|\/shorts\/)([\w-]{11})/.exec(String(url)) || [])[1];
 
@@ -1418,7 +1418,7 @@ class R1YoutubeCard extends HTMLElement {
       style.textContent += ' [data-pop="volume"], [data-panel="volume"], [data-view="zing"], [data-page="zing"], [data-view="playlist"], [data-page="playlist"],'
         + ' [data-press]:not([data-press="dung_media_player"]), .targets, [data-switch] { display:none !important; }';
       const panel = this.shadowRoot.querySelector('[data-panel="speaker"]');
-      panel.querySelector("strong").textContent = "QiZo";
+      panel.querySelector("strong").textContent = "QZPLAY";
       this._el("state").hidden = true;
     }
     this.shadowRoot.append(style);

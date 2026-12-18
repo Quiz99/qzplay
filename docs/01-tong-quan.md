@@ -1,6 +1,6 @@
-# 1. Tổng quan kiến trúc QiZo
+# 1. Tổng quan kiến trúc QZPLAY
 
-QiZo là bộ công cụ tự host để **phát YouTube và nhạc lên loa Phicomm R1** (đã cài AI BOX), điều khiển từ điện thoại, PC và Home Assistant, kèm chế độ karaoke.
+QZPLAY là bộ công cụ tự host để **phát YouTube và nhạc lên loa Phicomm R1** (đã cài AI BOX), điều khiển từ điện thoại, PC và Home Assistant, kèm chế độ karaoke.
 
 ## Các thành phần
 
@@ -15,7 +15,7 @@ QiZo là bộ công cụ tự host để **phát YouTube và nhạc lên loa Phi
 | App PC | `windows/src/` | Windows 10/11 | Cửa sổ WebView2 mở trang điều khiển; tự tìm loa trong mạng |
 | Karaoke | `karaoke/` | Điện thoại + loa | Mic điện thoại gửi UDP sang loa, loa phát trộn với nhạc |
 | Thẻ Home Assistant | `card/`, `homeassistant/` | Home Assistant | Thẻ Lovelace `r1-youtube-card` và các endpoint WebSocket proxy |
-| Trang người dùng (QiZo Lite) | `user/` | Máy chủ/web | Giao diện tìm và phát nhạc không cần loa |
+| Trang người dùng (QZPLAY Lite) | `user/` | Máy chủ/web | Giao diện tìm và phát nhạc không cần loa |
 
 ## Sơ đồ luồng (văn bản)
 

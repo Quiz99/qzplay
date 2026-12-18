@@ -1,4 +1,4 @@
-package com.example.qizo.r1karaoke;
+package com.example.qzplay.r1karaoke;
 
 /** Đường phát trễ thấp trên loa (jni/fast.c). Chỉ có trong bản APK của loa. */
 final class Fast {

@@ -1,4 +1,4 @@
-package com.example.qizo.r1link;
+package com.example.qzplay.r1link;
 
 import android.content.Context;
 import android.media.AudioManager;

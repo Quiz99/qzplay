@@ -1,4 +1,4 @@
-package com.example.qizo.r1playmusic;
+package com.example.qzplay.r1playmusic;
 
 import android.app.Notification;
 import android.app.NotificationChannel;

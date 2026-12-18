@@ -11,8 +11,8 @@ import hashlib, io, json, os, pathlib, re, subprocess, sys, tarfile, time
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
 DIST = HERE / "dist"
-SERVER = os.environ.get("QIZO_SSH", "YOUR_SSH_USER@YOUR_SERVER_IP")  # ssh tới máy chủ hub, dùng key
-DEST = os.environ.get("QIZO_SETUP_DIR", "/opt/qizo/hub/data/setup")  # thư mục setup trên máy chủ
+SERVER = os.environ.get("QZPLAY_SSH", "YOUR_SSH_USER@YOUR_SERVER_IP")  # ssh tới máy chủ hub, dùng key
+DEST = os.environ.get("QZPLAY_SETUP_DIR", "/opt/qzplay/hub/data/setup")  # thư mục setup trên máy chủ
 VENDOR = pathlib.Path.home() / "Downloads" / "Update-PhicommR1-v5.2.0"
 
 

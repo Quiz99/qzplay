@@ -6,7 +6,7 @@
 | Hub khởi động rồi thoát, log `KeyError: 'MQTT_USER'` | Thiếu biến trong `.env` | Kiểm tra `MQTT_USER`, `MQTT_PASS` |
 | Hub không ghi được `/data` | Quyền thư mục | `sudo chown -R 1000:1000 hub/data hub/out` |
 | Loa không xuất hiện trong danh bạ | Loa chưa kết nối MQTT hoặc chưa có tài khoản | Xem `docker compose logs mosquitto`; kiểm tra `hub/data/provision` đã được xử lý chưa |
-| `hub/data/provision/*.line` không biến mất | Dịch vụ systemd `r1-provision` chưa chạy | `systemctl status r1-provision.path`; kiểm tra `QIZO_DIR` trong service |
+| `hub/data/provision/*.line` không biến mất | Dịch vụ systemd `r1-provision` chưa chạy | `systemctl status r1-provision.path`; kiểm tra `QZPLAY_DIR` trong service |
 | Loa ghép được nhưng không nhận lệnh | Sai tài khoản ACL hoặc topic | Kiểm tra `acl` (mẫu `acl.example`), đúng `pattern readwrite r1/%u/#` |
 | Trang 8090 không mở sau khi loa khởi động lại | Web server của loa không tự chạy lại | `python3 speaker-page/build_and_install.py start` |
 | Trang 8090 tắt đột ngột khi chỉnh âm thanh/karaoke | Đã khởi động lại dịch vụ `media` | Khởi động lại loa, chạy `start` |

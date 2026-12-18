@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.qizo.r1link" android:versionCode="17" android:versionName="1.15">
+    package="com.example.qzplay.r1link" android:versionCode="17" android:versionName="1.15">
     <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="22" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -15,7 +15,7 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
                 <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
-                <action android:name="com.example.qizo.r1link.KICK" />
+                <action android:name="com.example.qzplay.r1link.KICK" />
             </intent-filter>
         </receiver>
     </application>

@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- QiZo cho Windows: một file exe tự cài (xem Program.cs). Dựng: python ../build_win.py -->
+  <!-- QZPLAY cho Windows: một file exe tự cài (xem Program.cs). Dựng: python ../build_win.py -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net48</TargetFramework>
@@ -8,14 +8,14 @@
     <Prefer32Bit>false</Prefer32Bit>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
-    <AssemblyName>QiZo</AssemblyName>
-    <RootNamespace>QiZo</RootNamespace>
-    <ApplicationIcon>qizo.ico</ApplicationIcon>
+    <AssemblyName>QZPLAY</AssemblyName>
+    <RootNamespace>QZPLAY</RootNamespace>
+    <ApplicationIcon>qzplay.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>1.0.2</Version>
-    <Product>QiZo</Product>
+    <Product>QZPLAY</Product>
     <Company>QZAI</Company>
-    <Description>QiZo - nghe nhạc và điều khiển loa</Description>
+    <Description>QZPLAY - nghe nhạc và điều khiển loa</Description>
     <Copyright>QZAI</Copyright>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>
@@ -30,6 +30,6 @@
     <EmbeddedResource Include="$(NuGetPackageRoot)microsoft.web.webview2\1.0.2535.41\runtimes\win-x64\native\WebView2Loader.dll" LogicalName="x64.WebView2Loader.dll" />
     <EmbeddedResource Include="$(NuGetPackageRoot)microsoft.web.webview2\1.0.2535.41\runtimes\win-x86\native\WebView2Loader.dll" LogicalName="x86.WebView2Loader.dll" />
     <EmbeddedResource Include="$(NuGetPackageRoot)microsoft.web.webview2\1.0.2535.41\runtimes\win-arm64\native\WebView2Loader.dll" LogicalName="arm64.WebView2Loader.dll" />
-    <EmbeddedResource Include="qizo.ico" LogicalName="qizo.ico" />
+    <EmbeddedResource Include="qzplay.ico" LogicalName="qzplay.ico" />
   </ItemGroup>
 </Project>

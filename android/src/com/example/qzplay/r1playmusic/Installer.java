@@ -1,4 +1,4 @@
-package com.example.qizo.r1playmusic;
+package com.example.qzplay.r1playmusic;
 
 import android.util.Base64;
 
@@ -85,7 +85,7 @@ final class Installer {
         for (final String ip : hosts) pool.execute(() -> {
             try (Socket s = new Socket()) { s.connect(new InetSocketAddress(ip, 8080), 900); } catch (Exception e) { return; }
             try (Shell sh = new Shell(ip)) {
-                String r = sh.run("pm path info.dourok.voicebot; cat /sys/class/net/wlan0/address; pm path com.example.qizo.r1link; true", 8000);
+                String r = sh.run("pm path info.dourok.voicebot; cat /sys/class/net/wlan0/address; pm path com.example.qzplay.r1link; true", 8000);
                 if (!r.contains("package:")) return;
                 java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?i)([0-9a-f]{2}:){5}[0-9a-f]{2}").matcher(r);
                 if (m.find()) found.add(new JSONObject().put("ip", ip).put("mac", m.group().toUpperCase()).put("installed", r.contains("r1link")));

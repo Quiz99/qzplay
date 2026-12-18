@@ -1,4 +1,4 @@
-package com.example.qizo.r1playmusic;
+package com.example.qzplay.r1playmusic;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -376,7 +376,7 @@ public class MainActivity extends Activity {
                 if (!tell && prefs.getInt("skipVersion", 0) == code) return;
                 runOnUiThread(() -> new AlertDialog.Builder(this)
                     .setTitle("Có bản mới " + name)
-                    .setMessage("Cập nhật QiZo ngay? App tải bản mới từ loa và cài đè, giữ nguyên cài đặt.")
+                    .setMessage("Cập nhật QZPLAY ngay? App tải bản mới từ loa và cài đè, giữ nguyên cài đặt.")
                     .setPositiveButton("Cập nhật", (d, w) -> downloadAndInstall())
                     .setNegativeButton("Để sau", (d, w) -> prefs.edit().putInt("skipVersion", code).apply())
                     .show());
@@ -388,7 +388,7 @@ public class MainActivity extends Activity {
 
     void downloadAndInstall() {
         if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
-            Toast.makeText(this, "Cho phép QiZo cài ứng dụng, rồi quay lại bấm Cập nhật", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Cho phép QZPLAY cài ứng dụng, rồi quay lại bấm Cập nhật", Toast.LENGTH_LONG).show();
             prefs.edit().putBoolean("updateAfterAllow", true).apply();
             startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
             return;
@@ -411,7 +411,7 @@ public class MainActivity extends Activity {
                         while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
                         session.fsync(out);
                     }
-                    Intent done = new Intent(this, MainActivity.class).setAction("com.example.qizo.r1playmusic.INSTALLED");
+                    Intent done = new Intent(this, MainActivity.class).setAction("com.example.qzplay.r1playmusic.INSTALLED");
                     int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
                     session.commit(PendingIntent.getActivity(this, 7, done, flags).getIntentSender());
                 }
@@ -424,7 +424,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (!"com.example.qizo.r1playmusic.INSTALLED".equals(intent.getAction())) return;
+        if (!"com.example.qzplay.r1playmusic.INSTALLED".equals(intent.getAction())) return;
         int status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);

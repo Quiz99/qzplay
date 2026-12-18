@@ -9,7 +9,7 @@
 #   2. Mẫu RIÊNG của bạn: tên miền, IP, tên máy, id thiết bị... KHÔNG đưa vào repo.
 #      Đặt trong file .secret-patterns ở thư mục gốc (đã có trong .gitignore),
 #      hoặc trỏ tới một file khác bằng biến môi trường:
-#        QIZO_SECRET_PATTERNS=/duong/dan/ngoai/repo sh scripts/kiem-tra-bi-mat.sh
+#        QZPLAY_SECRET_PATTERNS=/duong/dan/ngoai/repo sh scripts/kiem-tra-bi-mat.sh
 #      Cú pháp và ví dụ: .secret-patterns.example (mỗi dòng một biểu thức grep -E).
 #
 # Giá trị ví dụ dùng trong docs (example.com, 192.168.1.50, 192.168.1.60, myuser,
@@ -17,7 +17,7 @@
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 1
-PF="${QIZO_SECRET_PATTERNS:-$ROOT/.secret-patterns}"
+PF="${QZPLAY_SECRET_PATTERNS:-$ROOT/.secret-patterns}"
 
 # --- mẫu chung ---------------------------------------------------------------
 PAT_KEYS='sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY|[0-9]{8,10}:[A-Za-z0-9_-]{30,}|ghp_[A-Za-z0-9]{30,}|xox[baprs]-[A-Za-z0-9-]{10,}'

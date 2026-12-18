@@ -1,7 +1,7 @@
 #!/bin/sh
 # Tạo/đổi mật khẩu MQTT cho tài khoản trong mosquitto/config/passwd.
 # Dùng:  sh scripts/tao-mat-khau-mqtt.sh r1hub "mật-khẩu-dài"
-# Chạy ở thư mục gốc QiZo (cạnh docker-compose.yml). Không in mật khẩu ra màn hình.
+# Chạy ở thư mục gốc QZPLAY (cạnh docker-compose.yml). Không in mật khẩu ra màn hình.
 set -eu
 [ $# -eq 2 ] || { echo "Dùng: sh $0 <tài-khoản> <mật-khẩu>"; exit 1; }
 DIR="$(cd "$(dirname "$0")/.." && pwd)/mosquitto/config"

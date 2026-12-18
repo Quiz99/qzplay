@@ -1,8 +1,8 @@
-# Ghi tài khoản loa mới vào mosquitto rồi HUP container. Sửa đường dẫn QIZO_DIR cho đúng máy của bạn.
+# Ghi tài khoản loa mới vào mosquitto rồi HUP container. Sửa đường dẫn QZPLAY_DIR cho đúng máy của bạn.
 [Unit]
-Description=QiZo: ghi tài khoản MQTT cho loa mới
+Description=QZPLAY: ghi tài khoản MQTT cho loa mới
 
 [Service]
 Type=oneshot
-Environment=QIZO_DIR=/opt/qizo
-ExecStart=/bin/sh /opt/qizo/hub/scripts/r1-provision.sh
+Environment=QZPLAY_DIR=/opt/qzplay
+ExecStart=/bin/sh /opt/qzplay/hub/scripts/r1-provision.sh

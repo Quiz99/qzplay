@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
-  <assemblyIdentity version="1.0.2.0" name="QZAI.QiZo"/>
+  <assemblyIdentity version="1.0.2.0" name="QZAI.QZPLAY"/>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
     <security><requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
       <!-- cài vào thư mục của người dùng, không cần quyền quản trị -->

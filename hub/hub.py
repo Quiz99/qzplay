@@ -226,7 +226,7 @@ def phone_of(request):
     ses = sessions.get(sid)
     if not ses or ses["exp"] < time.time():
         sessions.pop(sid, None)
-        raise web.HTTPUnauthorized(text="Chưa đăng nhập (mở bằng app QiZo đã ghép loa).")
+        raise web.HTTPUnauthorized(text="Chưa đăng nhập (mở bằng app QZPLAY đã ghép loa).")
     phone = db["phones"].get(ses["phone"])
     if not phone:
         raise web.HTTPUnauthorized(text="Điện thoại đã bị gỡ ghép.")
@@ -731,7 +731,7 @@ async def admin_install_key(request):
             f"<style>body{{font:16px system-ui;background:#0f0f0f;color:#eee;margin:20px}}b{{font-size:34px;letter-spacing:4px}}a{{color:#3ea6ff}}</style>"
             f"<h2>Mã cài loa</h2><p><b>{code[:4]} {code[4:]}</b></p><p>Dùng cho một loa, trong 24 giờ.</p>"
             f"<p>iPhone hoặc máy không cài được app: nối cùng Wi-Fi với loa rồi mở<br><a style='overflow-wrap:anywhere' href='{WEB_SETUP}/cai/#{code}'>{WEB_SETUP}/cai/#{code}</a></p>"
-            f"<p>Android: app QiZo → Thêm loa → Cài loa mới.</p><a href='/admin'>Quay lại</a>")
+            f"<p>Android: app QZPLAY → Thêm loa → Cài loa mới.</p><a href='/admin'>Quay lại</a>")
     return web.Response(text=body, content_type="text/html", headers={"Cache-Control": "no-store"})
 
 

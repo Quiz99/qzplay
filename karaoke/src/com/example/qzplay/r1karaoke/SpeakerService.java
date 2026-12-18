@@ -1,4 +1,4 @@
-package com.example.qizo.r1karaoke;
+package com.example.qzplay.r1karaoke;
 
 import android.app.Service;
 import android.content.Intent;

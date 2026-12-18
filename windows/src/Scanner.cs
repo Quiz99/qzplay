@@ -1,5 +1,5 @@
 // Dò loa trong mạng: quét cả dải mạng của máy (theo mặt nạ mạng, tối đa 65 534 địa chỉ, gần máy trước),
-// nhận diện bằng cổng: AI BOX mở 8082, kèm 8080 (cổng lệnh) hoặc 8090 (trang QiZo trên loa).
+// nhận diện bằng cổng: AI BOX mở 8082, kèm 8080 (cổng lệnh) hoặc 8090 (trang QZPLAY trên loa).
 // Mã loa = MAC (bảng ARP của Windows). Ở nhà có R1 Hub thì lấy thêm tên loa từ danh sách của hub.
 using System;
 using System.Collections.Concurrent;
@@ -13,12 +13,12 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace QiZo
+namespace QZPLAY
 {
     sealed class Speaker
     {
         public string Ip, Id, Name, Mac;
-        public bool Page;   // có trang QiZo (cổng 8090)
+        public bool Page;   // có trang QZPLAY (cổng 8090)
     }
 
     static class Scanner

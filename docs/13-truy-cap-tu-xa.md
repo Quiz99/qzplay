@@ -65,10 +65,10 @@ Mong đợi: file tồn tại. Nếu chưa có, chạy lại `tunnel login` và 
 ## Bước 3: Tạo tunnel
 
 ```sh
-cloudflared tunnel create qizo
+cloudflared tunnel create qzplay
 ```
 
-Mong đợi: thông báo có dạng `Created tunnel qizo with id 6b1f2c3d-0000-4000-8000-0123456789ab` và một file `~/.cloudflared/<UUID>.json`.
+Mong đợi: thông báo có dạng `Created tunnel qzplay with id 6b1f2c3d-0000-4000-8000-0123456789ab` và một file `~/.cloudflared/<UUID>.json`.
 
 **Lưu ý bảo mật:** file `<UUID>.json` và `cert.pem` là **bí mật**: ai có chúng có thể chạy tunnel của bạn. Giữ quyền chỉ đọc cho chủ sở hữu và không đưa vào git:
 
@@ -108,8 +108,8 @@ Mong đợi: thông báo `OK` hoặc `Validated`, không có lỗi cú pháp.
 ## Bước 5: Trỏ tên miền về tunnel
 
 ```sh
-cloudflared tunnel route dns qizo r1.example.com
-cloudflared tunnel route dns qizo r1mqtt.example.com
+cloudflared tunnel route dns qzplay r1.example.com
+cloudflared tunnel route dns qzplay r1mqtt.example.com
 ```
 
 Mong đợi mỗi lệnh in: `Added CNAME r1.example.com which will route to this tunnel` (tương tự cho `r1mqtt`).
@@ -143,7 +143,7 @@ Mong đợi: `active (running)`; trong log có dòng `Registered tunnel connecti
 
 ## Bước 7: Cập nhật `.env` của hub
 
-Trong file `.env` ở thư mục QiZo trên máy chủ:
+Trong file `.env` ở thư mục QZPLAY trên máy chủ:
 
 ```sh
 PUBLIC_ORIGIN=https://r1.example.com
@@ -152,7 +152,7 @@ PUBLIC_ORIGIN=https://r1.example.com
 Biến này được hub dùng để tạo đường dẫn công khai (xem `hub/hub.py`, biến `ORIGIN`). Sau khi sửa:
 
 ```sh
-cd /opt/qizo
+cd /opt/qzplay
 docker compose up -d hub
 ```
 
@@ -188,7 +188,7 @@ Mã nguồn đang để placeholder. Khi bạn dùng tên miền thật, phải 
 | Thay `YOUR_...` | Bằng | Ở đâu |
 |---|---|---|
 | `YOUR_DOMAIN` | `r1.example.com` | `hub/hub.py`, `hub/www/*`, `card/r1-youtube-card.js`, `android/src/.../MainActivity.java`, `r1link-app/src/.../Ota.java`, `r1link-app/src/.../Player.java`, `windows/src/Program.cs`, `speaker-page/app.js` |
-| `YOUR_MQTT_DOMAIN` | `r1mqtt.example.com` | `r1link-app/src/com/example/qizo/r1link/LinkService.java` (hằng `DEFAULT_REMOTE`, dạng `wss://r1mqtt.example.com/`) |
+| `YOUR_MQTT_DOMAIN` | `r1mqtt.example.com` | `r1link-app/src/com/example/qzplay/r1link/LinkService.java` (hằng `DEFAULT_REMOTE`, dạng `wss://r1mqtt.example.com/`) |
 
 Sau đó dựng lại `R1Link.apk` và gói cài (`setup/build_setup.py`), rồi cập nhật app Android và Windows. Loa đã cài sẽ nhận cấu hình mới khi cập nhật OTA.
 
